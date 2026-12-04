@@ -49,9 +49,13 @@ Never ask for a Roblox password or a browser cookie, and refuse if someone offer
 python tools/cast_picture.py <name>
 ```
 
-That saves `cast_lineup.png` in the main folder. Look at it yourself and show the user. If they like it, also
-refresh the full cast picture: `python tools/cast_picture.py` then copy it over `assets/cast_lineup.jpg`
-(convert with PIL: RGB, half size, JPEG quality 85).
+That saves `cast_lineup.png` in the main folder (it is replaced each time, so it only shows this video's new
+characters). Look at it yourself and show the user. Don't refresh the old full cast sheet
+(`assets/cast_lineup.jpg`), and never delete the old bundled characters: new characters borrow their clothes, and
+they are used as background extras.
+
+Every video gets new main characters made for its story: the hero in one stand-out outfit, a villain with a big,
+scary or strange look, good side gold/white, evil side red/black.
 
 ## If it fails
 
