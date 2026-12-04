@@ -30,8 +30,11 @@ python make_video.py cast
 ```
 
 That makes `bounce/clips/<name>/` with `script.txt` and a starter `plan.json` (one beat per sentence).
-Look at `assets/cast_lineup.jpg` to choose who plays whom. Ask the user only if they care ("Want to pick the
-characters, or should I?"). Need someone who doesn't exist (a coach, a robot kid)? Use the `new-character` skill.
+**Every video gets brand-new main characters** made for that story with the `new-character` skill (hero with one
+stand-out outfit, villain with a big scary/strange face, loved one, friend; good = gold/white, evil = red/black).
+Never reuse last video's main characters. Do NOT delete the old bundled characters: new ones are built from their
+clothes, and they fill the background as extras. Show the user a picture of only this video's new characters
+(`python tools/cast_picture.py <name1> <name2> ...`), not the old full cast sheet.
 
 ## 3. Stage it: write plan.json
 
