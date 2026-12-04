@@ -11,11 +11,13 @@ beginners. Show them the script as plain text and ask before building.
 ## 1. Before writing
 
 1. If there's no premise, pitch ideas (section 6) and let the user pick. Ask at most one question.
-2. Length: ask, or suggest **45-60 s for a first video** (faster to render). Longer stories (90-140 s) are where this
-   format usually does best once they're comfortable.
-3. Cast: use the bundled characters (`python make_video.py cast`, picture `assets/cast_lineup.jpg`). Use short,
-   original names (Leo, Mia, Jax...).
-4. If `my-notes/what-works.md` exists, read it first: the user's own results beat anything in this file.
+2. Length: default **90-150 s** (the viral ones this user studied were 70-170 s). Offer 45-60 s only if they want
+   a fast render.
+3. Cast: **every video gets its own new main characters** (hero, villain, loved one, best friend), made with the
+   `new-character` skill to fit the story. The hero wears one stand-out outfit; good side gold/white, evil side
+   red/black; the villain has a big, scary or strange face. Old bundled characters are only for background extras.
+   Use short, original names.
+4. Read `my-notes/what-works.md` first: the user's own research beats anything in this file.
 
 ## 2. The numbers
 
@@ -37,21 +39,27 @@ beginners. Show them the script as plain text and ask before building.
 Count the words; don't estimate. Stay within 5%.
 
 **What hit videos in this format tend to do, in order:**
-1. **The rule + a cartoon-deadly or permanent consequence in sentence 1-2.** "In this town, kids who lie turn to
-   stone." The consequence is what stops the swipe.
-2. **Two to four quick world examples**, each a joke with its own picture, done by ~15 s.
+1. **A whole world system in sentence 1, not a small punishment.** "In this world, everyone can walk on water."
+   "In my town, the sea gives every 12-year-old a power." Add the deadly or forever stakes in sentence 1-2.
+   Avoid tiny body gags as the premise (turning into a pigeon, a growing belly): the user finds them boring.
+2. **Two to four quick world examples** that show how daily life works there, each with its own picture, by ~15 s.
 3. **A second rule, the loophole**, said like trivia by ~30 s. It decides the ending.
-4. **"I" am on the losing end of the rule**, in exactly the way that wins at the end.
+4. **"I" am the only one who is different or weakest** (no power, I sink, I never won a game), and **that weakness
+   is secretly the strength** that saves everyone at the end. This is the core of the format.
 5. **Someone I love** (mom, dad, best friend) **is taken or in danger by 15-40 s.**
 6. **A villain with a face**: troll, giant, monster teacher, the mayor.
 7. **Escalation**: helpers fail one after another; a counter or clock ticks.
-8. **A reveal** at ~75-80% ("That's when I realized...").
-9. **An action climax** won with the loophole (action, not talking).
-10. **Last line: a concrete callback or gag** that echoes the start. Never a moral.
+8. **A big twist** at ~75-80%: the hero is the real villain, the stranger has mom's eyes, the rule was never what
+   everyone thought.
+9. **An action climax** won with the weakness / loophole (action, not talking).
+10. **Last line: a callback, a new mystery, or a cliffhanger** ("Part 2 coming", a counting that never ends).
+    Never a moral.
 
 ## 3. The rule (the premise)
 
-Every script starts with **"In this town,"** or **"In this world,"** plus one rule and its consequence.
+Open with one of these, and **mix them across videos** (don't always use the same one): **"In this town,"**,
+**"In this world,"**, **"In my world,"**, **"In my town,"**, **"In this city,"**, **"In this tower,"** (or any
+place), or straight into the world ("We never stop running."). Then the rule.
 
 **The rule's effect must be visible and animatable.** Check it against what the engine can show
 (`bounce/STORY_PIPELINE.md`; the main kinds):
@@ -82,7 +90,7 @@ A good rule passes six tests:
 
 | time | beat | what happens |
 |---|---|---|
-| 0-2.5 s | hook | "In this town, [rule + consequence]." The first picture shows the rule happening, with big motion. |
+| 0-2.5 s | hook | "In this world / my town... [rule]." First picture: a wide shot of the whole world with the rule happening, then straight to faces. |
 | 2.5-15 s | world | 2-4 examples, one joke and one picture each. |
 | 15-25 s | me | "I'm the [losing end]." One sight gag. A best friend in one line. |
 | ~25-30 s | loophole | The second rule, said like trivia, with its own picture. |
@@ -114,12 +122,12 @@ back the start, so a replay feels seamless.
 
 1. **Brainstorm 30, throw away the first 15.** The first ones are what everyone else thought of (floor is lava,
    freeze tag, "every lie makes you shorter"...).
-2. **Start from a specific kid moment**, not a famous game: being picked last, the substitute teacher, the group
-   project, the last slice of pizza, mom's "we'll see", the fire drill during a test, the sleepover where you fall
-   asleep first. Ask the user for one from their own life: those are the best.
-3. **Collide two unrelated things** (a literal bee at a spelling bee).
-4. **Make it real** with a deadly-or-forever rule, a loophole, a villain with a face and a loved one.
-5. **Give the narrator a specific weakness** (the slowest kid, a 3-letter name).
+2. **Start from a world system:** everyone is born with a power, the sea picks your power, the whole world spins,
+   a tower where food comes down floor by floor, everyone walks on water, a monster plays one kid a year.
+3. **Flip it: "everyone can X, except me"**, and make that weakness the thing that saves the day.
+4. **Make it real** with deadly stakes, a villain with a face, and someone I love (mom, little brother, a baby).
+5. Two side lanes that also go viral: a **silly trend joke** (a trending toy or game becomes a town rule) and a
+   **short romance** (30 s, one place, one awkward moment).
 
 Before pitching, search YouTube for the idea (a few phrasings) if you can, and drop anything already made.
 Pitch the top 3 with the 60-second test: (a) first sentence, (b) first picture, (c) who is in danger by 40 s,
@@ -143,8 +151,9 @@ Pitch the top 3 with the 60-second test: (a) first sentence, (b) first picture, 
 
 ## 7. Titles
 
-2-4 words, at most one word in CAPS: "Don't Splash", "Never Say DAD", "The Riddle Game". Or the rule itself:
-"In This Town You Are A Chess Piece". Offer three.
+Offer three, in these styles: a short sad or scary line + emoji ("Nobody Else Could Swim 😰", "The Last Guardian
+🪽"), the rule itself ("In my world, losing a game means death…"), a one-line mini story ("I healed one burned
+hand. They sold me for 10 silver."), or a question ("What will happen to her?"). Mix the opening words too.
 
 ## 8. Output
 
@@ -169,7 +178,8 @@ Then give the user just the title and the script text, and ask if they want it m
 
 ## 9. Check before showing
 
-- [ ] Starts with "In this town," or "In this world,".
+- [ ] Opening words are varied (this town / this world / my world / my town / a place), not the same as last time.
+- [ ] A whole world rule, an underdog hero whose weakness wins, a villain with a face, someone loved at risk.
 - [ ] First sentence 12 words or fewer, with the consequence.
 - [ ] Every sentence's objects, places and actions are in the Pictures table, and the engine can show them (or
       they're flagged "to build").
