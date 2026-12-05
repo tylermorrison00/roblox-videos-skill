@@ -76,41 +76,44 @@ Fix **every** problem it lists in plan.json, then run it again. What the tags me
 STORY_PIPELINE section 5 (PICTURE, BACK, BLOCK, INSIDE, EDGE, TINY, CLIP, HOOK). Typical fixes: turn people to face
 the camera, move them apart, give a shot a different `az` or size, fewer extras (`life`).
 
-## 6. Preview and look
+## 6. Preview = the finished video (ONE preview only)
 
-Tell the user: "Making a quick preview so I can check how it looks (a minute or two)."
+**Fixed method (user decision 2026-12-05):** the preview (540x960) IS the video to post. Make it **exactly once**.
+Never run `preview` a second time, and never run `final`, unless the user asks for it in words.
+On a normal laptop one preview of a 1 minute video takes about 2.5 hours, and a final about 4-5 hours more.
+
+So get everything right BEFORE the one preview: fix every `check` problem, and think through each shot (place,
+faces toward the camera, nobody tiny, the camera not inside a wall or a thick object like a pillar or stream).
+
+Tell the user: "Making the video now. This is the slow part (about 2-3 hours for a 1 minute video)."
+Don't tell the user when to render (night etc.): that's their choice.
 
 ```
 python make_video.py preview <name>
 ```
 
+Run it in the background if you can. If the computer struggles, set `"render_jobs": 1` in settings.json.
+
 Then **look at the contact sheets yourself**: `bounce/clips/<name>/sheet_01.jpg`, `sheet_02.jpg`, ... (one row = a
-few seconds). Check: the right place for each line, faces visible, nobody tiny or cut off, no camera inside a wall,
-the hook moves. Fix what's wrong in plan.json, then check + preview again. One or two rounds is normal.
+few seconds). If you see a bad shot, tell the user what and where (the time), and ASK before rendering again.
+You may fix plan.json and run `check` (fast) without asking. Never start a re-render on your own.
 
-You can offer the preview to the user too: `bounce/clips/<name>/out.mp4` (small, quick quality).
+## 7. Final (only if the user asks)
 
-## 7. Final
-
-**Fixed method (user decision 2026-12-05): Blender, at a lighter quality.** `final` draws at 720x1280 with 12
-samples and upscales to 1080x1920: about half the time of full quality with a small quality drop. Do not switch
-to a code-only (no Blender) look. Use `--hq` (old full quality, ~2x slower) only if the user asks. Don't tell the
-user when to render (night etc.): that's their choice. Just say it is the slow part (a 1 minute video took ~4-5
-hours on this laptop before this change; expect roughly half).
+`final` redraws the whole video in 1080x1920 (sharper, same story/shots/sound), about 4-5 more hours. Only run it
+when the user asks for higher quality. `--hq` = even higher quality, about 2x slower again.
 
 ```
 python make_video.py final <name>
 ```
 
-Run it in the background if you can. If the computer struggles, set `"render_jobs": 1` in settings.json.
-
 ## 8. Done!
 
-- Tell them the file: `bounce/clips/<name>/out.mp4` (1080x1920, ready for YouTube Shorts / TikTok). Open the
+- Tell them the file: `bounce/clips/<name>/out.mp4` (540x960 preview, ready to post on YouTube Shorts / TikTok). Open the
   folder for them if you can.
 - Say what you checked (the pictures) and what you could not (you can't hear it): ask them to listen to the voice.
 - **Music (optional):** without a music file, a soft background bed is made automatically. For real music: free
   instrumental tracks from the YouTube Audio Library (studio.youtube.com -> Audio library) or pixabay.com/music.
   Save it as `bounce/clips/<name>/audio/music.mp3` (no singing!), then run `python make_video.py post <name>` (a
   few seconds; it only redoes the sound and captions).
-- Want changes? Small sound/caption changes: `post`. Picture changes: edit plan.json, `check`, then `final` again.
+- Want changes? Small sound/caption changes: `post`. Picture changes: edit plan.json, `check`, then ask before running `preview` again (2-3 hours).
