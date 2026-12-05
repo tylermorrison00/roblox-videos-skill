@@ -102,7 +102,7 @@ twist, the last line. Short and in the user's language. Let them pick; ask at mo
 
 | thing | target |
 |---|---|
-| length | default 110-150 s (the hits are 93-175 s); 60 s only if the user wants a fast render |
+| length | default **61-65 s** (user decision 2026-12-05; ~270 words); longer only if the user asks |
 | narration pace | about 4.3 words per second, no pauses over 0.8 s |
 | first sentence | 14 words or fewer, the world + its stake |
 | shots | a new picture every 1.5-1.7 s (the hits' average) |
@@ -118,7 +118,7 @@ twist, the last line. Short and in the user's language. Let them pick; ask at mo
 
 Count the words; don't estimate. Stay within 5%.
 
-## 4. Beat map (for ~120 s; scale to the length)
+## 4. Beat map (for ~120 s; scale to the length; at 61-65 s: 2 world jokes, one failed try, keep twist + sacrifice + last line)
 
 | time | beat | what happens |
 |---|---|---|

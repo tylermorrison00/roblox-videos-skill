@@ -20,7 +20,7 @@ If `settings.json` is missing or a command says something isn't installed, use t
 - **They gave an idea:** write the script with the `town-story-scripts` skill. Show them the script (just the text,
   plus the title) and ask "Want me to make this, or change anything?" Wait for a yes.
 - **They have nothing:** use `town-story-scripts` to pitch 3 ideas and let them pick.
-- **Length:** for a first video suggest 45-60 seconds (renders faster). Default otherwise ~90 s.
+- **Length:** default **61-65 seconds** (user decision 2026-12-05). Other lengths only if the user asks.
 - Pick a short folder name: lowercase, underscores (`nose_grows`).
 
 ## 2. Start it
@@ -92,8 +92,11 @@ You can offer the preview to the user too: `bounce/clips/<name>/out.mp4` (small,
 
 ## 7. Final
 
-Tell the user: "Now drawing the full-quality video. This is the slow part: roughly 5-30 minutes depending on the
-length and your computer. I'll tell you when it's done."
+**Fixed method (user decision 2026-12-05): Blender, at a lighter quality.** `final` draws at 720x1280 with 12
+samples and upscales to 1080x1920: about half the time of full quality with a small quality drop. Do not switch
+to a code-only (no Blender) look. Use `--hq` (old full quality, ~2x slower) only if the user asks. Don't tell the
+user when to render (night etc.): that's their choice. Just say it is the slow part (a 1 minute video took ~4-5
+hours on this laptop before this change; expect roughly half).
 
 ```
 python make_video.py final <name>

@@ -10,7 +10,8 @@
                                                                 (incl. extras/creatures), hook motion, cut rate,
                                                                 camera (back of head, blocked, tiny, edge, inside)
     python make_video.py preview <name>                         540x960 render + contact sheets (fast)
-    python make_video.py final <name>                           1080x1920 final -> bounce/clips/<name>/out.mp4
+    python make_video.py final <name> [--hq]                    final -> bounce/clips/<name>/out.mp4 (drawn at
+                                                                720x1280, upscaled to 1080x1920; --hq = full size, 2x slower)
     python make_video.py cast                                   list the characters you can use
     python make_video.py demo [--final]                         make the built-in test video (checks everything works)
     python make_video.py post <name>                            redo grade / captions / sound mix only
@@ -215,6 +216,9 @@ def cmd_demo(a):
     print("YOUR TEST VIDEO IS READY: " + os.path.join(d, "out.mp4"))
 
 
+FAST_FINAL = ["--res", "720x1280", "--samples", "12", "--quality", "final", "--out-res", "1080x1920"]
+
+
 def cmd_cast():
     """Every character you can put in a video (assets/avatars_classic/<name>)."""
     base = os.path.join(ROOT, "assets", "avatars_classic")
@@ -239,6 +243,7 @@ def main():
     ap.add_argument("--jobs", default=None)
     ap.add_argument("--redo", action="store_true", help="voice: make a new voice even if one exists")
     ap.add_argument("--final", action="store_true", help="demo: full quality 1080x1920")
+    ap.add_argument("--hq", action="store_true", help="final: old full quality (1080x1920, 24 samples, ~2x slower)")
     a = ap.parse_args()
     if a.cmd == "cast":
         return cmd_cast()
@@ -260,11 +265,20 @@ def main():
         _render(a, ["--res", "540x960", "--samples", "8", "--jobs", "4"])
         subprocess.run([sys.executable, os.path.join(B, "tools", "frame_qc.py"), clip_dir(a.name)])
     elif a.cmd == "final":
-        _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
+        if a.hq:   # old full quality: about twice as slow
+            _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
+        else:      # default (user decision 2026-12-05): draw at 720x1280, fewer samples, upscale to 1080x1920
+            _render(a, FAST_FINAL + ["--jobs", a.jobs])
     elif a.cmd == "dub":
         cmd_dub(a)
     elif a.cmd == "post":
-        _render(a, ["--only-post"])
+        f1 = os.path.join(clip_dir(a.name), "frames", "0001.png")
+        up = []
+        if os.path.exists(f1):
+            from PIL import Image
+            if Image.open(f1).size[0] == 720:
+                up = ["--out-res", "1080x1920"]
+        _render(a, ["--only-post"] + up)
 
 
 if __name__ == "__main__":

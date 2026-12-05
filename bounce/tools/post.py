@@ -220,6 +220,11 @@ def sheet(fdir, out, fps, per=None, cols=6, w=180):
         cv2.imwrite(os.path.join(out, "sheet_%02d.jpg" % (s // per + 1)), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 85])
 
 
-def encode(fdir, mp4, fps):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", os.path.join(fdir, "%04d.png"),
-                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "medium", mp4], check=True)
+def encode(fdir, mp4, fps, size=None):
+    """size "1080x1920": upscale (lanczos + light sharpen) when the frames were rendered smaller (fast final)."""
+    vf = []
+    if size:
+        w, h = size.split("x")
+        vf = ["-vf", "scale=%s:%s:flags=lanczos,unsharp=5:5:0.6:5:5:0.0" % (w, h)]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", os.path.join(fdir, "%04d.png")] + vf +
+                   ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "medium", mp4], check=True)
