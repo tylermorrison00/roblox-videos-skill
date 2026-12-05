@@ -1,172 +1,172 @@
 ---
 name: town-story-scripts
-description: Write scripts and pitch ideas for vertical "In this town..." / "In this world..." Roblox-style story Shorts that hold viewers to the end. Covers ideas, the hook, the beat map, word budgets, writing rules, a scorecard, titles, and making sure every line can actually be animated. Use when the user asks for a script, video ideas, a hook, a title, "what should my next video be", or gives a premise to turn into a script.
+description: Write scripts and pitch ideas for vertical "In this town..." / "In this world..." Roblox-style story Shorts that hold viewers to the end. Ideas are built from the user's study of 17 viral videos (my-notes/viral/VIRAL_BANK.md) through a strict, no-skip process. Covers ideas, the hook, the beat map, word budgets, writing rules, titles, and making sure every line can be animated. Use when the user asks for a script, video ideas, a hook, a title, "what should my next video be", or gives a premise to turn into a script.
 user-invocable: false
 ---
 
 # Town story scripts
 
-You write the script. The `make-town-video` skill turns it into a video. Explain things simply: many users are
-beginners. Show them the script as plain text and ask before building.
+You write the script. The `make-town-video` skill turns it into a video. Talk simply: many users are beginners.
 
-## 1. Before writing
+## 0. HARD RULES (read before anything; never skip, never shorten)
 
-1. If there's no premise, pitch ideas (section 6) and let the user pick. Ask at most one question.
-2. Length: default **90-150 s** (the viral ones this user studied were 70-170 s). Offer 45-60 s only if they want
-   a fast render.
-3. Cast: **every video gets its own new main characters** (hero, villain, loved one, best friend), made with the
-   `new-character` skill to fit the story. The hero wears one stand-out outfit; good side gold/white, evil side
-   red/black; the villain has a big, scary or strange face. Old bundled characters are only for background extras.
-   Use short, original names.
-4. Read `my-notes/what-works.md` first: the user's own research beats anything in this file.
+The user rejected two rounds of ideas as weak because Claude pitched "a rule + a trick" instead of a viral story.
+These rules exist so that never happens again. **Every one is mandatory.**
 
-## 2. The numbers
+1. **Read `my-notes/viral/VIRAL_BANK.md` in full first**, every time, before writing a single idea. It holds the
+   12 laws, every viral video broken down, the shot style and titles. It is the source of truth; nothing in your
+   own memory or taste overrides it. Do not re-extract the videos: the data is already saved.
+2. **Story first, engine later.** Never shrink, change or reject an idea because the program can't show it yet.
+   Pick the strongest story; if it needs a new set, prop or effect, say "to build" (Claude can add it). The
+   engine check happens only after the user picks (section 5).
+3. **Follow the idea process in section 1 step by step.** Write the steps' outputs to a file
+   (`scripts/_ideas_<date>.md`) so they really happen: 30 seeds, the kill tests, the idea cards, the comparison.
+   Show the user only the final 3.
+4. **No idea reaches the user unless all 12 laws are met** (section 2). One missing law = rewrite or drop it.
+5. **Never repeat a previous video.** Read every `bounce/clips/*/script.txt` and `scripts/*.md`. A new idea must not
+   reuse their rule, their loophole type ("the villain can't see me"), their twist or their ending.
+6. **Never copy a bank video.** Use its *shape*, never its rule, names, world or twist. Not "everyone walks on
+   water except me" with another liquid. If someone could say "that's the swim video", drop it.
+7. **Banned premises (always weak):** small body gags or punishments (turn into a pigeon, grow a belly, float away,
+   get shorter); a rule with no society around it; a rule that only matters for one kid; "an X that only sees Y"
+   loopholes; school-only stakes (grades, detention); Christmas/holiday rules with no world.
+8. **Audience is teens and adults, not little kids.** The Roblox look does not mean a kid audience. Dark stakes
+   (death, execution, betrayal), adult jokes and a swear word are allowed when they serve the story, as in the
+   bank. Original names and worlds.
+
+## 1. The idea process (do all of it, in order)
+
+**Step 1. Lane.** Default lane A, the epic world system (10 of the 17 hits). Lanes B (trend joke / adult comedy),
+C (short romance) and D (dark series) when the user asks or as one of the 3 pitches.
+
+**Step 2. 30 seeds.** Write 30 one-line world systems. Each seed must name: the system (how the whole world works),
+who is on top, who is at the bottom. Use these generators (spread across them):
+- a daily need becomes a machine or a place: food, water, air, sleep, light, warmth, space, time
+- a body of the world itself: the city sits on / inside / under something alive or moving
+- a sorting ceremony at an age (12, 16): what it gives you decides your whole life and your family's love
+- a cost that grows: every birth / lie / year / step makes something rise, sink, shrink or come closer
+- a power passes on: by death, by touch, by gift, by theft
+- a building / vehicle / ladder that is the whole world (tower, train, ship, wall, well, clock)
+- a creature or giant that is part of life (it plays, it sweeps, it feeds, it collects)
+Throw away the first 10 (they're what everyone thinks of first).
+
+**Step 3. Kill tests.** Drop every seed that fails one:
+- Can I give 3 daily-life jokes that prove the world (like "a pool is just a wet dance floor")? If not, drop.
+- Is there a class/place ladder with "me" on the lowest rung in one exact spot? If not, drop.
+- Is there a hidden truth about how the world REALLY works that flips everything (law 10)? If not, drop.
+- Is it in section 0 rule 7 (banned) or too close to a bank video or a past video? Drop.
+
+**Step 4. Idea cards.** For the best 5 survivors fill every field. An empty or vague field = rewrite or drop.
+
+```
+title:            (bank style: short sad/scary line + emoji, or the rule, or a mini story)
+line 1:           (≤ 14 words: the world + the deadly/forever stake)
+frame 1:          (the whole world from above with the rule happening)
+society:          (who is on top / who is at the bottom, and why)
+3 daily jokes:    (one line each, each one picture)
+me:               (name, age, exact place at the bottom, one sight gag)
+loved one:        (who, and the danger the SYSTEM causes them)
+deadline:         (a day, a counter, a clock, with numbers)
+villain/force:    (with a face: describe the face)
+planted detail:   (an object or line early that pays off later)
+weakness=strength:(how the rule's own physics turns my weakness into the win)
+world twist:      (the hidden truth; one line that re-explains the world)
+sacrifice:        (what I give up to win)
+last line:        (a new mystery / cliffhanger / callback; never a moral)
+closest bank video + why mine is at least as strong on: society, twist, sacrifice, ending
+```
+
+**Step 5. Rank and pick 3.** Score each card on the 12 laws (0 = missing, 1 = weak, 2 = as strong as the bank). Any
+0 = out. Pitch the top 3 only if each scores 20+/24. If fewer than 3 pass, go back to step 2 and write 30 more:
+never pad with weak ones.
+
+**Step 6. Pitch.** For each of the 3 show: title, line 1, frame 1, the system in one line, me + loved one, the world
+twist, the last line. Short and in the user's language. Let them pick; ask at most one question.
+
+## 2. The 12 laws (summary; full detail and examples in VIRAL_BANK.md)
+
+1. The rule is a whole society, not a trick.
+2. The rule is physical and literal: one picture, no sound needed.
+3. 2-4 daily-life jokes prove the world by ~15 s.
+4. I am at the very bottom, in one exact place.
+5. A loved one is in danger for a reason the system causes, by 15-40 s.
+6. A deadline you can count.
+7. Exact numbers everywhere.
+8. Planted details pay off later.
+9. My weakness is the physics of the rule.
+10. **The twist reveals a hidden truth about the world** (the most important law; our weak ideas lacked it).
+11. A sacrifice wins it, not a trick.
+12. The last line opens a new door (mystery, cliffhanger, "Part 2"), never a moral.
+
+## 3. The numbers
 
 | thing | target |
 |---|---|
+| length | default 110-150 s (the hits are 93-175 s); 60 s only if the user wants a fast render |
 | narration pace | about 4.3 words per second, no pauses over 0.8 s |
-| first sentence | 12 words or fewer, contains the rule AND its consequence |
-| shots | a new picture about every second |
-| narrator | first person ("I") works best; third person is fine too |
+| first sentence | 14 words or fewer, the world + its stake |
+| shots | a new picture every 1.5-1.7 s (the hits' average) |
+| narrator | first person ("I") |
 | ending | stop on the last word |
 
 | video | words | shots |
 |---|---|---|
-| 30 s | 130 | 28 |
-| 60 s | 260 | 55 |
-| 90 s | 390 | 82 |
-| 120 s | 520 | 110 |
+| 60 s | 260 | 38 |
+| 90 s | 390 | 56 |
+| 120 s | 520 | 75 |
+| 150 s | 650 | 94 |
 
 Count the words; don't estimate. Stay within 5%.
 
-**What hit videos in this format tend to do, in order:**
-1. **A whole world system in sentence 1, not a small punishment.** "In this world, everyone can walk on water."
-   "In my town, the sea gives every 12-year-old a power." Add the deadly or forever stakes in sentence 1-2.
-   Avoid tiny body gags as the premise (turning into a pigeon, a growing belly): the user finds them boring.
-2. **Two to four quick world examples** that show how daily life works there, each with its own picture, by ~15 s.
-3. **A second rule, the loophole**, said like trivia by ~30 s. It decides the ending.
-4. **"I" am the only one who is different or weakest** (no power, I sink, I never won a game), and **that weakness
-   is secretly the strength** that saves everyone at the end. This is the core of the format.
-5. **Someone I love** (mom, dad, best friend) **is taken or in danger by 15-40 s.**
-6. **A villain with a face**: troll, giant, monster teacher, the mayor.
-7. **Escalation**: helpers fail one after another; a counter or clock ticks.
-8. **A big twist** at ~75-80%: the hero is the real villain, the stranger has mom's eyes, the rule was never what
-   everyone thought.
-9. **An action climax** won with the weakness / loophole (action, not talking).
-10. **Last line: a callback, a new mystery, or a cliffhanger** ("Part 2 coming", a counting that never ends).
-    Never a moral.
-
-## 3. The rule (the premise)
-
-Open with one of these, and **mix them across videos** (don't always use the same one): **"In this town,"**,
-**"In this world,"**, **"In my world,"**, **"In my town,"**, **"In this city,"**, **"In this tower,"** (or any
-place), or straight into the world ("We never stop running."). Then the rule.
-
-**The rule's effect must be visible and animatable.** Check it against what the engine can show
-(`bounce/STORY_PIPELINE.md`; the main kinds):
-- falls, launches, drops from the sky, sinking into the floor, popping out of the floor, flying
-- a body growing wider (belly), poofing into a creature and back (turkey, pigeon, bugs, beetles, fireflies), bug
-  spots/antennae/wings on a person
-- crowds that follow a leader, appear, copy an action or leave one by one
-- giant creatures (the Gatekeeper), counters and signs, sparkles and flashes when the rule fires
-- 20+ faces (shock, joy, cry, scream, love, dizzy...), poses, pointing, waving, hugs, high fives
-- props held or placed (phone, controller, pizza, bike, cookie jar, lamp...), sitting, eating, riding, sleeping
-- places: school front/hallway/cafeteria, house driveway, bedroom, dining room, park, playground, doctor's office,
-  North Pole, a maze, and a plain Roblox baseplate
-
-If the idea needs something not on this list, say so with the script: it can either be built first (Claude can add
-sets, props and verbs to the engine) or the line can be changed.
-
-A good rule passes six tests:
-- **Concrete:** a known thing becomes real (a game, an object, a job, a saying). Picturable in one second.
-- **Deadly or forever** (cartoon style): eaten, turned to stone, gone forever. Social-only stakes are weaker.
-- **Visible** on a body, creature or sign.
-- **Status at stake:** it sorts people into winners and losers.
-- **Unfair to me:** the narrator starts on the losing side.
-- **Has a loophole** that sounds like trivia early and wins the climax.
-
-**Kid-safe:** cartoon peril only. No gore, no blood, no realistic weapons on people, no real tragedies.
-
-## 4. Beat map (times for ~110 s; scale to the length)
+## 4. Beat map (for ~120 s; scale to the length)
 
 | time | beat | what happens |
 |---|---|---|
-| 0-2.5 s | hook | "In this world / my town... [rule]." First picture: a wide shot of the whole world with the rule happening, then straight to faces. |
-| 2.5-15 s | world | 2-4 examples, one joke and one picture each. |
-| 15-25 s | me | "I'm the [losing end]." One sight gag. A best friend in one line. |
-| ~25-30 s | loophole | The second rule, said like trivia, with its own picture. |
-| 15-40 s | loved one | Someone I love is taken or in danger. |
-| 35-55 s | first try | "So I..." it goes wrong. |
-| 55-80 s | escalation | The villain moves; helpers fail; a counter ticks. Something changes every 8-10 s. |
-| ~80-88 s | reveal | "That's when I realized..." |
-| 88-100 s | climax | The loophole fires. Fast action shots. |
-| last | button | A concrete callback to the start. Hard stop. |
-
-For 30-60 s: one world example, no helper montage, reveal optional. Keep the hook, the loophole and the callback.
+| 0-3 s | hook | Line 1. Frame 1 is the whole world from above with the rule happening, then straight to faces. |
+| 3-15 s | world | 2-4 daily-life jokes, one picture each; the society ladder. |
+| 15-25 s | me | My exact place at the bottom, a sight gag, the planted detail. |
+| 15-40 s | loved one | Danger caused by the system; the deadline starts. |
+| 35-60 s | first try | "So I..." with numbers; it fails (bad luck or the system). |
+| 60-85 s | escalation | The villain/force moves; the counter ticks; something changes every 8-10 s. |
+| ~85-95 s | world twist | The hidden truth. Re-explains everything in one line. |
+| 95-112 s | climax | The sacrifice + weakness-is-strength. Fast action shots. |
+| last | last line | New mystery / cliffhanger / callback. Hard stop. |
 
 **Writing rules**
-- One sentence = one or two pictures. If blocky characters can't act it out, cut it.
-- Sentences of 4-12 words. Exact numbers ("212 crushes", "one bite").
+- First person, very short sentences and fragments ("Boom. Boom." "Three blocks. Two."). 4-12 words each.
+- One feeling image per beat ("Mom checks the door twice every night.").
+- One sentence = one or two pictures. If blocky characters can't act it out, rewrite the sentence, not the idea.
 - Never more than two "list" sentences in a row before something happens.
-- Four named characters at most.
-- End on the last word. No moral, no "follow for more".
-- Original characters and stories only. Never copy another creator's script, names or channel.
+- Four named characters at most. Original names.
+- **Every video gets its own new main characters** (hero, villain, loved one, friend), made with `new-character`.
+  The hero wears one stand-out outfit; good side gold/white, evil side red/black; the villain has a big face.
+  Old bundled characters are only for background extras.
+- Openings: mix "In this world," / "In my town," / "In this tower," / straight in ("We never stop running."),
+  never the same as the last video.
 
-## 5. Why it works
+## 5. After the user picks: the engine check
 
-Shorts get pushed when people stay instead of swiping and watch to the end (or again). First 2.5 s: the rule and
-its consequence on screen, understandable with the sound off. By 40 s: it's personal (me losing, someone I love at
-risk). Middle: a new picture every second, a twist every 8-10 s. End: the loophole wins and the last line calls
-back the start, so a replay feels seamless.
+Only now check what the program can show (`bounce/STORY_PIPELINE.md`). Make the Pictures table; mark anything
+missing as "to build" and tell the user plainly what needs building (a new set, prop or effect) and roughly how
+long. Never quietly change the story to avoid building something.
 
-## 6. Ideas
+## 6. Titles
 
-1. **Brainstorm 30, throw away the first 15.** The first ones are what everyone else thought of (floor is lava,
-   freeze tag, "every lie makes you shorter"...).
-2. **Start from a world system:** everyone is born with a power, the sea picks your power, the whole world spins,
-   a tower where food comes down floor by floor, everyone walks on water, a monster plays one kid a year.
-3. **Flip it: "everyone can X, except me"**, and make that weakness the thing that saves the day.
-4. **Make it real** with deadly stakes, a villain with a face, and someone I love (mom, little brother, a baby).
-5. Two side lanes that also go viral: a **silly trend joke** (a trending toy or game becomes a town rule) and a
-   **short romance** (30 s, one place, one awkward moment).
+Offer three in the bank's styles (VIRAL_BANK.md part 5): a short sad/scary line + emoji, the rule itself, a
+one-line mini story, or a question. Mix the opening words.
 
-Before pitching, search YouTube for the idea (a few phrasings) if you can, and drop anything already made.
-Pitch the top 3 with the 60-second test: (a) first sentence, (b) first picture, (c) who is in danger by 40 s,
-(d) the loophole, (e) the last line. Let the user pick.
-
-**Scorecard** (0/1/2 each, 22 max; write at 15+):
-
-| # | question | 0 | 1 | 2 |
-|---|---|---|---|---|
-| 1 | Concrete? | needs a paragraph | a stretch | one picture |
-| 2 | Deadly or forever in sentence 1-2? | social only | implied | stated |
-| 3 | Rule visible in the first frame? | a kid standing | after 2 s | frame 1 |
-| 4 | Loophole by 30 s, used at the climax? | none | a catch | yes |
-| 5 | Villain with a face? | none | a force | a character |
-| 6 | Loved one at risk by 40 s? | no | emotional | physical |
-| 7 | I'm on the losing end, in the way that wins? | no | mildly | exactly |
-| 8 | Reveal at ~75-80%? | none | small | reframes it |
-| 9 | Action climax? | talk | some | action + one line |
-| 10 | Ending? | moral | an image | callback to the start |
-| 11 | Can the engine show it today? | no | one new thing | yes |
-
-## 7. Titles
-
-Offer three, in these styles: a short sad or scary line + emoji ("Nobody Else Could Swim 😰", "The Last Guardian
-🪽"), the rule itself ("In my world, losing a game means death…"), a one-line mini story ("I healed one burned
-hand. They sold me for 10 silver."), or a question ("What will happen to her?"). Mix the opening words too.
-
-## 8. Output
+## 7. Output
 
 Save to `scripts/<slug>.md`:
 
 ```
 # <Title>
-length: 60 s | words: 258
-rule: <one sentence with its consequence>
-loophole: <second rule> -> <how it wins>
-cast: I (<name> = <character>), <friend>, <loved one>, <villain>
-score: <n>/22
+length: 120 s | words: 518
+rule: <one sentence with its stake>
+twist: <the hidden truth>
+weakness=strength: <how it wins>
+cast: I (<name> = <character>), <loved one>, <villain>, <friend>
+laws: <n>/24 | closest bank video: <name>
 
 ## Script
 <the full narration, one paragraph>
@@ -175,15 +175,14 @@ score: <n>/22
 | sentence | objects | places | actions | engine has it? |
 ```
 
-Then give the user just the title and the script text, and ask if they want it made.
+Then show the user the title and the script text, and ask if they want it made.
 
-## 9. Check before showing
+## 8. Check before showing anything
 
-- [ ] Opening words are varied (this town / this world / my world / my town / a place), not the same as last time.
-- [ ] A whole world rule, an underdog hero whose weakness wins, a villain with a face, someone loved at risk.
-- [ ] First sentence 12 words or fewer, with the consequence.
-- [ ] Every sentence's objects, places and actions are in the Pictures table, and the engine can show them (or
-      they're flagged "to build").
-- [ ] Word count within 5% of the budget.
-- [ ] Loophole planted and paid off. Last line is a callback, not a moral.
-- [ ] Kid-safe, original names, no real brands or creator names.
+- [ ] VIRAL_BANK.md read in full this time.
+- [ ] Process files written: 30 seeds, kill tests, 5 cards, scores (`scripts/_ideas_<date>.md`).
+- [ ] Every pitched idea scores 20+/24 on the 12 laws, with a world twist and a sacrifice.
+- [ ] Not like any past video (rule, loophole type, twist, ending) or any bank video.
+- [ ] Nothing banned in section 0 rule 7.
+- [ ] The story was not shrunk to fit the engine.
+- [ ] For scripts: word count within 5%; planted detail pays off; last line is a mystery/callback, not a moral.
