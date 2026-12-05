@@ -1,6 +1,7 @@
 ---
 name: new-character
 description: Make a new character for town story videos in simple steps: mix clothes, hair and skin from the bundled cast (no account needed), use their own clothing picture, or use any Roblox catalog item or account with a free Roblox API key. Use when the user wants a new character, different clothes, a coach/robot/etc. that isn't in the cast, or their own Roblox avatar.
+user-invocable: false
 ---
 
 # Make a new character
@@ -23,6 +24,17 @@ python new_character.py coach --like dad --shirt-from principal --pants-from jax
 - `--like` = start from this person. `--shirt-from`, `--pants-from`, `--hair-from` copy that piece from someone else.
 - `--skin`: light, fair, tan, brown, dark, yellow (classic Roblox), green, blue, or a colour like `#E0AC86`.
 - `--bald` removes hair and hats. `--height`: 1.0 kid, 1.1-1.2 grown-up.
+
+**A2. Code only, no Roblox install at all (solid-colour outfits).** If `new_character.py` says Roblox is not
+installed, or you want exact colours, paint the character with code:
+
+```
+python tools/code_character.py brick --hair-from remy --skin "#C68A5E" --top "hoodie:#DC2626" --bottom "jeans:#1F2937" --shoes "#FACC15" --role "the hero"
+```
+
+- `--top style:#colour[:#trim]`: sweater, hoodie, tee, stripes, jacket, shirt_tie, suit, dress, santa.
+- `--bottom style:#colour`: jeans, slacks, shorts, skirt. `--tie`, `--sleeves long|short`, `--height`, `--bald`.
+- `--hair-from` copies hair/hats from any bundled character.
 
 **B. Their own clothing picture.** A Roblox shirt or pants template image (.png, 585x559) they made or downloaded:
 
