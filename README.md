@@ -37,7 +37,7 @@ need to click anything. Then it makes a short **test video** so you know it all 
 
 ### 4. Make videos
 
-Just talk to Claude:
+Type **`/roblox-video`** (the one shortcut for everything), or just talk to Claude:
 
 - *"Make a video: in this town, every time you lie, your nose grows."*
 - *"Give me 3 video ideas."*
