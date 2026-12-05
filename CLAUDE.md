@@ -19,6 +19,9 @@ Most people using this folder are beginners: often young, often new to coding an
 
 ## Skills (use them)
 
+`/roblox-video` is the one shortcut people type: it does everything below (video, ideas, characters, setup).
+The other guides are hidden from the / menu, but you still use them.
+
 | when the user... | use skill |
 |---|---|
 | is new, says "set me up", "get started", "install", "does it work?", or anything fails because something is missing | `setup` |
