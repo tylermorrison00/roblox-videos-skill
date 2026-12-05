@@ -34,7 +34,7 @@ class Kit:
         if smooth:
             for p in me.polygons:
                 p.use_smooth = True
-        me.materials.append(_m(color, rough, emit))
+        me.materials.append(_m(color, rough, emit) if isinstance(color, str) else color)   # or a ready material
         ob = bpy.data.objects.new(self.name + "_part", me)
         bpy.context.scene.collection.objects.link(ob)
         ob.parent = self.root
@@ -606,7 +606,122 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# ------------------------------------------------------------------ the hourglass (2026-12-05)
+
+def glass_mat(name="glass", color="#d8f1ff", alpha=0.16):
+    """See-through glass for EEVEE: blended alpha, glossy, no shadows (set visible_shadow False on the object)."""
+    m = S.mat(name, color, rough=0.05, spec=0.9)
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Alpha"].default_value = alpha
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        pass
+    m["no_haze"] = True
+    return m
+
+
+def shovel(k):
+    """Blade at the bottom, handle up: held upright in the fist."""
+    k.box((0.9, 0.16, 1.1), (0, 0, 0.55), "#9ca3af", rough=0.35, bevel=0.06)       # blade
+    k.box((0.3, 0.2, 0.3), (0, 0, 1.2), "#6b7280", bevel=0.04)                       # collar
+    k.cyl(0.12, 2.6, (0, 0, 2.6), "#a16207", sides=10, bevel=0.02)                   # handle
+    k.box((0.7, 0.2, 0.2), (0, 0, 3.9), "#78350f", bevel=0.05)                       # grip
+
+
+def bucket(k):
+    k.cyl(0.62, 1.1, (0, 0, 0.55), "#b45309", r2=0.78, sides=14, rough=0.8, bevel=0.04)
+    k.cyl(0.66, 0.12, (0, 0, 1.08), "#78350f", sides=14, bevel=0.02)                  # rim band
+    k.cyl(0.6, 0.08, (0, 0, 1.0), "#e7c27d", sides=14, rough=0.95, bevel=0.0)        # sand inside
+    k.torus(0.62, 0.05, (0, 0, 1.15), "#57534e", rot=(90, 0, 0), seg=16, ring=6)     # handle
+
+
+def doll(k):
+    k.box((0.55, 0.3, 0.7), (0, 0, 0.35), "#f8fafc", rough=0.8, bevel=0.08)          # white Top Town dress
+    k.box((0.6, 0.32, 0.12), (0, 0, 0.52), "#facc15", bevel=0.02)                    # gold sash
+    k.box((0.45, 0.4, 0.42), (0, 0, 0.92), "#f1c27d", bevel=0.1)                     # head
+    k.box((0.5, 0.42, 0.18), (0, 0, 1.17), "#fde68a", bevel=0.06)                    # yellow hair
+    for x in (-0.1, 0.1):
+        k.box((0.06, 0.02, 0.08), (x, 0.21, 0.96), "#111827", bevel=0.0)
+    k.box((0.34, 0.02, 0.1), (0, 0.16, 0.3), "#dc2626", bevel=0.0)                   # sewn name tag
+
+
+def sand_clump(k):
+    k.sphere(0.6, (0, 0, 0.6), "#e2bd7f", scale=(1.0, 1.0, 0.8), rough=0.95)
+
+
+def sand_grain(k):
+    k.sphere(0.18, (0, 0, 0.18), "#f0cf8c", rough=0.6, emit=0.4)
+
+
+def bucket_chain(k):
+    """A chain from the ground up into the sky with buckets on it (the Bottom Town lift), 70 studs tall."""
+    for i in range(70):
+        k.box((0.18, 0.5 if i % 2 else 0.18, 0.9), (0, 0, 0.5 + i * 1.0), "#57534e", rough=0.4, bevel=0.03)
+    for i in range(9):
+        z = 3.0 + i * 7.5
+        k.cyl(0.62, 1.1, (0, 0.75, z), "#b45309", r2=0.78, sides=12, rough=0.8, bevel=0.03)
+        k.cyl(0.6, 0.08, (0, 0.75, z + 0.48), "#e7c27d", sides=12, bevel=0.0)
+
+
+def chain_short(k):
+    """A chain hanging from the pulley into the hole (Top Town), with one bucket at the bottom (the one Pell cuts)."""
+    for i in range(14):
+        k.box((0.18, 0.5 if i % 2 else 0.18, 0.9), (0, 0, 1.5 + i * 1.0), "#57534e", rough=0.4, bevel=0.03)
+    k.cyl(0.62, 1.1, (0, 0, 0.55), "#b45309", r2=0.78, sides=12, rough=0.8, bevel=0.03)
+
+
+def pulley(k):
+    """The gold crank tower where the buckets come up (Top Town)."""
+    k.box((3.0, 3.0, 0.6), (0, 0, 0.3), "#a16207", bevel=0.08)
+    for x in (-1.2, 1.2):
+        k.box((0.5, 0.5, 9.0), (x, 0, 4.8), "#ca8a04", rough=0.3, bevel=0.06)
+    k.box((3.4, 0.6, 0.6), (0, 0, 9.4), "#ca8a04", rough=0.3, bevel=0.06)
+    k.cyl(1.4, 0.5, (0, 0.5, 8.4), "#facc15", rot=(90, 0, 0), sides=20, rough=0.25, bevel=0.04)  # wheel
+    k.box((0.3, 1.6, 0.3), (1.6, 0.9, 8.4), "#78350f", bevel=0.04)                   # crank
+
+
+def hourglass_big(k):
+    """The whole world from outside: ~84 studs tall, centred on z=0 (place it with pos z=44) so a path pitch of 180
+    flips it about its middle. Top bulb: white/gold Top Town on sand; bottom bulb: brown huts in the sand pile; a sand
+    stream through the neck."""
+    wood, wood2 = "#6b3f1d", "#8a5428"
+    glass = glass_mat("hg_glass", "#dff4ff", 0.2)
+    for z in (-41.0, 41.0):                                   # caps
+        k.cyl(29, 3.0, (0, 0, z), wood, sides=40, rough=0.7, bevel=0.3)
+        k.cyl(30.5, 1.0, (0, 0, z + (1.8 if z > 0 else -1.8)), wood2, sides=40, rough=0.7, bevel=0.2)
+    for a in range(4):                                        # posts
+        ang = math.radians(45 + 90 * a)
+        k.cyl(1.6, 80, (27 * math.cos(ang), 27 * math.sin(ang), 0), wood2, sides=12, rough=0.6, bevel=0.2)
+    gb = k.cyl(25, 37.5, (0, 0, -20.75), glass, r2=2.2, sides=48, bevel=0.0)      # bottom bulb
+    gt = k.cyl(2.2, 37.5, (0, 0, 20.75), glass, r2=25, sides=48, bevel=0.0)       # top bulb
+    for g in (gb, gt):
+        g.visible_shadow = False
+    sand = "#e2bd7f"
+    k.cyl(10.5, 12, (0, 0, 8.0), sand, r2=17.5, sides=40, rough=0.95, bevel=0.0)   # top sand (bulb lower half)
+    k.cyl(2.0, 6.0, (0, 0, 2.0), sand, r2=10.5, sides=30, rough=0.95, bevel=0.0)
+    k.cyl(23.8, 5.0, (0, 0, -37.0), sand, r2=21.5, sides=40, rough=0.95, bevel=0.0)  # bottom pile
+    k.cyl(21.5, 6.0, (0, 0, -31.5), sand, r2=3.0, sides=40, rough=0.95, bevel=0.0)
+    k.cyl(0.7, 27.0, (0, 0, -15.0), "#f0cf8c", sides=10, rough=0.6, emit=0.25, bevel=0.0)   # the stream
+    rng = random.Random(7)
+    for i in range(16):                                       # Top Town: white houses, gold roofs
+        a = 2 * math.pi * i / 16 + rng.uniform(-0.1, 0.1)
+        r = rng.uniform(5.5, 14.5)
+        x, y = r * math.cos(a), r * math.sin(a)
+        k.box((1.6, 1.6, 1.6), (x, y, 14.8), "#f8fafc", rot=(0, 0, math.degrees(a)), bevel=0.1)
+        k.box((1.8, 1.8, 0.5), (x, y, 15.85), "#facc15", rot=(0, 0, math.degrees(a)), rough=0.3, bevel=0.1)
+    k.cyl(0.6, 4.0, (0, 0, 16.0), "#facc15", sides=10, rough=0.3)   # gold tower by the hole
+    for i in range(18):                                       # Bottom Town: brown huts around the pile
+        a = 2 * math.pi * i / 18 + rng.uniform(-0.1, 0.1)
+        r = rng.uniform(9, 20)
+        x, y = r * math.cos(a), r * math.sin(a)
+        z = -34.5 + max(0.0, (21.5 - r)) * 0.25
+        k.box((1.6, 1.6, 1.4), (x, y, z), "#8b5e34", rot=(0, 0, math.degrees(a)), rough=0.9, bevel=0.08)
+        k.box((1.8, 1.8, 0.4), (x, y, z + 0.9), "#57534e", rot=(0, 0, math.degrees(a)), rough=0.9, bevel=0.08)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
+    "shovel bucket doll sand_clump sand_grain bucket_chain chain_short pulley hourglass_big "
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "

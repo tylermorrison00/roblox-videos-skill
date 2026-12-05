@@ -1,0 +1,10 @@
+{
+  "use": "the whole hourglass world from outside (aerial), floating over clouds; the hourglass is the prop hourglass_big so it can flip",
+  "look": "sand_aerial",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-14, -14, 14, 14],
+  "regions": [],
+  "lanes": [],
+  "spots": []
+}

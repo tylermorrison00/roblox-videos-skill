@@ -797,7 +797,13 @@
    ],
    "need": [
     "prop:sandbox",
-    "set:playground"
+    "set:playground",
+    "set:sand_bottom",
+    "set:sand_top",
+    "set:sand_neck",
+    "set:sand_sky",
+    "prop:sand_clump",
+    "prop:sand_grain"
    ]
   },
   {

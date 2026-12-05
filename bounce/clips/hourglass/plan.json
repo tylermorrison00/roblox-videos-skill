@@ -1,0 +1,3000 @@
+{
+ "cast": {
+  "pell": "pell",
+  "mom": "sand_mom",
+  "dad": "sand_dad",
+  "mayor": "glass_mayor",
+  "lumi": "lumi",
+  "k1": "theo",
+  "k2": "dex",
+  "k3": "pizza_guy"
+ },
+ "beats": [
+  {
+   "text": "In my world, we live inside a giant hourglass.",
+   "set": "sand_sky",
+   "place": {},
+   "props": [
+    {
+     "prop": "hourglass_big",
+     "name": "hourglass",
+     "pos": [
+      0,
+      -60,
+      44
+     ],
+     "path": [
+      [
+       0,
+       0,
+       -60,
+       -30,
+       70,
+       0
+      ],
+      [
+       0.9,
+       0,
+       -60,
+       -5,
+       46,
+       0
+      ],
+      [
+       3.0,
+       0,
+       -60,
+       15,
+       44,
+       0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "hg",
+     "pos": [
+      0,
+      -60,
+      0
+     ],
+     "size": [
+      62,
+      62,
+      90
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hg",
+     "size": "wide",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "prop:hg",
+     "size": "medium",
+     "az": 25
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.6
+    ],
+    [
+     "whoosh",
+     "w7",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "And the sand is burying us.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     0,
+     15
+    ],
+    "k2": [
+     -5,
+     -2,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "loop",
+     "kind": "dig",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "terror",
+     "at": "w2"
+    },
+    {
+     "who": "k2",
+     "do": "sink",
+     "to": 2.4,
+     "at": 0
+    },
+    {
+     "who": "k2",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "sand_clump",
+     "name": "sand",
+     "pos": [
+      2,
+      -1,
+      0
+     ],
+     "path": [
+      [
+       0,
+       2,
+       -1,
+       0,
+       16,
+       0
+      ],
+      [
+       0.7,
+       2,
+       -1,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "sand_clump",
+     "name": "sand2",
+     "pos": [
+      -3,
+      -3,
+      0
+     ],
+     "path": [
+      [
+       0.2,
+       -3,
+       -3,
+       0,
+       18,
+       0
+      ],
+      [
+       0.9,
+       -3,
+       -3,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "sand_clump",
+     "name": "sand3",
+     "pos": [
+      4,
+      -4,
+      0
+     ],
+     "path": [
+      [
+       0.4,
+       4,
+       -4,
+       0,
+       20,
+       0
+      ],
+      [
+       1.1,
+       4,
+       -4,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pell",
+      "prop:sand"
+     ],
+     "size": "medium",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "Up top, Top Town lives on the sand.",
+   "set": "sand_top",
+   "place": {
+    "mayor": [
+     0,
+     0,
+     0
+    ],
+    "lumi": [
+     5,
+     1.5,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "lumi",
+     "do": "wave",
+     "at": "w3"
+    },
+    {
+     "who": "lumi",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "TOP TOWN",
+     "pos": [
+      0,
+      -6,
+      11
+     ],
+     "show": "w2",
+     "color": "#facc15",
+     "size": 1.3
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "Down here, we dig.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     -3,
+     0,
+     15
+    ],
+    "mom": [
+     3,
+     -1,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "loop",
+     "kind": "dig",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "loop",
+     "kind": "dig",
+     "at": 0.1
+    }
+   ],
+   "life": [
+    0,
+    3
+   ]
+  },
+  {
+   "text": "Here, good morning is just dig.",
+   "set": "sand_bottom",
+   "place": {
+    "mom": [
+     -3,
+     0,
+     15
+    ],
+    "k3": [
+     4,
+     -1,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": "w1"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "k3",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0
+    },
+    {
+     "who": "k3",
+     "do": "loop",
+     "kind": "dig",
+     "at": "w4"
+    }
+   ],
+   "signs": [
+    {
+     "text": "DIG.",
+     "over": "k3",
+     "show": "w4",
+     "color": "#fde68a",
+     "size": 1.2,
+     "z": 8
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "k3"
+     ],
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Babies get a shovel before a name.",
+   "set": "sand_bottom",
+   "place": {
+    "mom": [
+     -2.5,
+     0,
+     30
+    ],
+    "k1": [
+     2.5,
+     0,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "give",
+     "to": "k1",
+     "item": "shovel",
+     "at": "w1"
+    },
+    {
+     "who": "k1",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "signs": [
+    {
+     "text": "NAME: ?",
+     "over": "k1",
+     "show": "w5",
+     "color": "#ffffff",
+     "size": 1.0
+    }
+   ],
+   "not_shown": {
+    "babies": "the smallest kid stands in for a baby"
+   },
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 10
+    },
+    {
+     "at": "w3",
+     "on": "k1",
+     "size": "medium",
+     "az": 60
+    }
+   ]
+  },
+  {
+   "text": "Every bucket goes up on the chain.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     8,
+     -18,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "look",
+     "nod": -30,
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "bucket",
+     "name": "bucket",
+     "pos": [
+      12.5,
+      -24.5,
+      2
+     ],
+     "path": [
+      [
+       0,
+       12.5,
+       -24.5,
+       0,
+       2,
+       0
+      ],
+      [
+       2.2,
+       12.5,
+       -24.5,
+       0,
+       16,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "bucket",
+     "name": "bucket2",
+     "pos": [
+      12.5,
+      -24.5,
+      -5
+     ],
+     "path": [
+      [
+       0,
+       12.5,
+       -24.5,
+       0,
+       -5,
+       0
+      ],
+      [
+       2.2,
+       12.5,
+       -24.5,
+       0,
+       9,
+       0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bucket",
+     "size": "medium",
+     "height": "ground",
+     "az": 20
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Stop digging, and you're gone.",
+   "set": "sand_bottom",
+   "place": {
+    "k2": [
+     0,
+     -2,
+     0
+    ],
+    "pell": [
+     5,
+     0,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "k2",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0,
+     "until": "w1"
+    },
+    {
+     "who": "k2",
+     "do": "face",
+     "face": "terror",
+     "at": "w2"
+    },
+    {
+     "who": "k2",
+     "do": "sink",
+     "to": 7,
+     "at": "w2"
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sand_clump",
+     "name": "sand",
+     "pos": [
+      0,
+      -2,
+      0
+     ],
+     "path": [
+      [
+       0.2,
+       0,
+       -2,
+       0,
+       14,
+       0
+      ],
+      [
+       0.8,
+       0,
+       -2,
+       0,
+       3,
+       0
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My name is Pell.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "PELL",
+     "over": "pell",
+     "show": "w3",
+     "color": "#ef4444",
+     "size": 1.4
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "close",
+     "az": 10
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "I'm the smallest digger in Bottom Town.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ],
+    "mom": [
+     -5,
+     -1,
+     15
+    ],
+    "k3": [
+     5,
+     -1,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "loop",
+     "kind": "dig",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "loop",
+     "kind": "dig",
+     "at": 0.2
+    },
+    {
+     "who": "k3",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0
+    },
+    {
+     "who": "k3",
+     "do": "loop",
+     "kind": "dig",
+     "at": 0.1
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "sad",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "Our house is right under the neck, where the sand falls hardest.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     -7,
+     -4,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "point",
+     "xy": [
+      -11,
+      -12
+     ],
+     "at": "w1"
+    },
+    {
+     "who": "pell",
+     "do": "look",
+     "nod": -35,
+     "at": "w6"
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "worried",
+     "at": "w6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sand_clump",
+     "name": "sand",
+     "pos": [
+      -10,
+      -12,
+      0
+     ],
+     "path": [
+      [
+       1.0,
+       -10,
+       -12,
+       0,
+       26,
+       0
+      ],
+      [
+       1.8,
+       -10,
+       -12,
+       0,
+       6,
+       0
+      ]
+     ]
+    }
+   ],
+   "not_shown": {
+    "house": "Pell's shack is part of the sand_bottom set, framed by the spot shot",
+    "falls": "sand clumps fall onto the shack (prop paths)"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "medium",
+     "az": 20
+    },
+    {
+     "at": "w3",
+     "on": {
+      "x": -11,
+      "y": -12,
+      "yaw": 15
+     },
+     "size": "wide",
+     "height": "ground",
+     "az": 10
+    },
+    {
+     "at": "w7",
+     "on": "pell",
+     "size": "close",
+     "az": -20
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Last year, it took Dad's legs.",
+   "set": "sand_bottom",
+   "place": {
+    "dad": [
+     0,
+     -1,
+     10,
+     2.2
+    ],
+    "pell": [
+     4.5,
+     0.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "teary",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "dad",
+      "pell"
+     ],
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Now Mom digs for two.",
+   "set": "sand_bottom",
+   "place": {
+    "mom": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "loop",
+     "kind": "dig",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "pain",
+     "at": "w2"
+    }
+   ],
+   "signs": [
+    {
+     "text": "x2",
+     "over": "mom",
+     "show": "w3",
+     "color": "#facc15",
+     "size": 1.3,
+     "z": 8
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "The sand rises one meter a day.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "look",
+     "nod": -30,
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "worried",
+     "at": "w2"
+    },
+    {
+     "who": "pell",
+     "do": "sink",
+     "to": 0.8,
+     "at": "w3"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1 METER / DAY",
+     "pos": [
+      0,
+      -4,
+      9
+     ],
+     "show": "w3",
+     "color": "#facc15",
+     "size": 1.1
+    }
+   ],
+   "props": [
+    {
+     "prop": "sand_clump",
+     "name": "sand",
+     "pos": [
+      2,
+      -3,
+      0
+     ],
+     "path": [
+      [
+       0,
+       2,
+       -3,
+       0,
+       18,
+       0
+      ],
+      [
+       0.7,
+       2,
+       -3,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pell",
+      "prop:sand"
+     ],
+     "size": "medium",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "Our roof is three meters under.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     -6,
+     -3,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "terror",
+     "at": "w3"
+    }
+   ],
+   "signs": [
+    {
+     "text": "3 M",
+     "pos": [
+      -11,
+      -12,
+      9.5
+     ],
+     "show": "w3",
+     "color": "#ef4444",
+     "size": 1.3
+    }
+   ],
+   "not_shown": {
+    "roof": "Pell's shack roof is in the set, framed by the spot shot"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -11,
+      "y": -12,
+      "yaw": 15
+     },
+     "size": "wide",
+     "height": "ground",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "pell",
+     "size": "close",
+     "az": 15
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Three days.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "teary",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "3 DAYS",
+     "over": "pell",
+     "show": 0,
+     "color": "#ef4444",
+     "size": 1.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Mom just kept digging.",
+   "set": "sand_bottom",
+   "place": {
+    "mom": [
+     0,
+     0,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "loop",
+     "kind": "dig",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Sometimes we find old toys in the sand.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0,
+     "until": "w2"
+    },
+    {
+     "who": "pell",
+     "do": "loop",
+     "kind": "dig",
+     "at": 0,
+     "until": "w2"
+    },
+    {
+     "who": "pell",
+     "do": "look",
+     "nod": 35,
+     "at": "w3"
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "doll",
+     "name": "toys",
+     "pos": [
+      1.8,
+      1.6,
+      0
+     ],
+     "yaw": 20
+    },
+    {
+     "prop": "soccer_ball",
+     "name": "ball",
+     "pos": [
+      -1.8,
+      1.8,
+      0
+     ]
+    },
+    {
+     "prop": "controller",
+     "name": "toy",
+     "pos": [
+      0.2,
+      2.6,
+      0
+     ],
+     "yaw": -30
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "medium",
+     "az": 10
+    },
+    {
+     "at": "w3",
+     "on": [
+      "pell",
+      "prop:toys"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Toys nobody down here ever owned.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ],
+    "k1": [
+     -4,
+     -1,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "k1",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "name": "toys",
+     "pos": [
+      1.8,
+      1.6,
+      0
+     ]
+    },
+    {
+     "prop": "controller",
+     "name": "toy",
+     "pos": [
+      -1.0,
+      2.4,
+      0
+     ],
+     "yaw": -30
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:toys",
+     "size": "close",
+     "az": 10
+    },
+    {
+     "at": "w2",
+     "on": [
+      "pell",
+      "k1"
+     ],
+     "size": "medium",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "On day two, I found a doll with a name sewn in.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "hold",
+     "item": "doll",
+     "at": "w4"
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    }
+   ],
+   "signs": [
+    {
+     "text": "DAY 2",
+     "pos": [
+      0,
+      -3,
+      9
+     ],
+     "show": 0,
+     "hide": "w4",
+     "color": "#ffffff",
+     "size": 1.3
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "pell",
+     "size": "close",
+     "az": 25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "A Top Town name.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "hold",
+     "item": "doll",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "LUMI",
+     "over": "pell",
+     "show": "w1",
+     "color": "#facc15",
+     "size": 1.3,
+     "z": 5.2
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "xclose",
+     "az": 20
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "That's when I understood.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "hold",
+     "item": "doll",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "close",
+     "az": -10
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w2",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The sand isn't falling on us.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     2,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "look",
+     "nod": -40,
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "sand_clump",
+     "name": "sand",
+     "pos": [
+      0,
+      -10,
+      0
+     ],
+     "path": [
+      [
+       0,
+       0,
+       -10,
+       0,
+       22,
+       0
+      ],
+      [
+       1.0,
+       0,
+       -10,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pell",
+      "prop:sand"
+     ],
+     "size": "wide",
+     "height": "ground",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "not_shown": {
+    "falling": "sand clump falls from the neck (prop path)"
+   }
+  },
+  {
+   "text": "It's their ground.",
+   "set": "sand_top",
+   "place": {
+    "lumi": [
+     0,
+     0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "lumi",
+     "do": "walk",
+     "to": [
+      3,
+      1
+     ],
+     "at": 0
+    },
+    {
+     "who": "lumi",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "sand_clump",
+     "name": "sand",
+     "pos": [
+      8,
+      -20,
+      0
+     ],
+     "path": [
+      [
+       0,
+       8,
+       -20,
+       0,
+       0,
+       0
+      ],
+      [
+       1.2,
+       3,
+       -28,
+       0,
+       -8,
+       0
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "Top Town is sinking.",
+   "set": "sand_top",
+   "place": {
+    "mayor": [
+     0,
+     0,
+     0
+    ],
+    "lumi": [
+     5,
+     1,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "sink",
+     "to": 1.2,
+     "at": "w2"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "lumi",
+     "do": "sink",
+     "to": 1.0,
+     "at": "w2"
+    },
+    {
+     "who": "lumi",
+     "do": "face",
+     "face": "worried",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "When it empties, the glass flips, and we'd be on top.",
+   "set": "sand_sky",
+   "place": {},
+   "props": [
+    {
+     "prop": "hourglass_big",
+     "name": "glass",
+     "pos": [
+      0,
+      -60,
+      44
+     ],
+     "path": [
+      [
+       0,
+       0,
+       -60,
+       20,
+       44,
+       0
+      ],
+      [
+       "w3",
+       0,
+       -60,
+       20,
+       44,
+       0
+      ],
+      [
+       "w6",
+       0,
+       -60,
+       20,
+       44,
+       180
+      ],
+      [
+       5,
+       0,
+       -60,
+       25,
+       44,
+       180
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "hg",
+     "pos": [
+      0,
+      -60,
+      0
+     ],
+     "size": [
+      62,
+      62,
+      90
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hg",
+     "size": "wide",
+     "az": 15
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w3",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Every bucket we sent up kept us down here.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     6,
+     -14,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "angry",
+     "at": "w3"
+    },
+    {
+     "who": "pell",
+     "do": "hold",
+     "item": "doll",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "bucket",
+     "name": "bucket",
+     "pos": [
+      12.5,
+      -24.5,
+      2
+     ],
+     "path": [
+      [
+       0,
+       12.5,
+       -24.5,
+       0,
+       2,
+       0
+      ],
+      [
+       2.5,
+       12.5,
+       -24.5,
+       0,
+       18,
+       0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bucket",
+     "size": "medium",
+     "height": "ground",
+     "az": 30
+    },
+    {
+     "at": "w5",
+     "on": "pell",
+     "size": "close",
+     "az": 20
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I'm the only one small enough to climb the neck.",
+   "set": "sand_bottom",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "point",
+     "xy": [
+      0,
+      -34
+     ],
+     "at": "w5"
+    },
+    {
+     "who": "pell",
+     "do": "look",
+     "nod": -35,
+     "at": "w5"
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "angry",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "medium",
+     "az": 10
+    },
+    {
+     "at": "w6",
+     "on": {
+      "x": 0,
+      "y": -34,
+      "yaw": 0
+     },
+     "size": "wide",
+     "height": "ground",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Dad grabbed my arm.",
+   "set": "sand_bottom",
+   "place": {
+    "dad": [
+     -1.6,
+     0,
+     25,
+     2.2
+    ],
+    "pell": [
+     1.6,
+     0.4,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    }
+   ],
+   "contacts": [
+    [
+     "dad",
+     "pell",
+     "w1",
+     "end"
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "dad",
+      "pell"
+     ],
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Nobody climbs the neck.",
+   "set": "sand_bottom",
+   "place": {
+    "dad": [
+     0,
+     0,
+     10,
+     2.2
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "turn": 25,
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "turn": -25,
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "close",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "So I climbed.",
+   "set": "sand_neck",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "fly",
+     "h": 6,
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "angry",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "wide",
+     "az": 10,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "Up through the falling sand.",
+   "set": "sand_neck",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "flying": {
+    "pell": 6
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "fly",
+     "h": 22,
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "pain",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "wide",
+     "height": "ground",
+     "az": 10,
+     "follow": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "falling": "sand falls past him in the neck set"
+   }
+  },
+  {
+   "text": "Sand in my eyes.",
+   "set": "sand_neck",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "flying": {
+    "pell": 24
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "fly",
+     "h": 28,
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "cry",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "close",
+     "az": 15,
+     "follow": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Sand in my mouth.",
+   "set": "sand_neck",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ]
+   },
+   "flying": {
+    "pell": 30
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "fly",
+     "h": 36,
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "pain",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "medium",
+     "az": -15,
+     "follow": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "At the top, the Mayor was pouring our buckets back onto his streets.",
+   "set": "sand_top",
+   "place": {
+    "mayor": [
+     6,
+     -12,
+     -40
+    ],
+    "pell": [
+     -4,
+     -14,
+     20,
+     3.5
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "pop",
+     "at": "w1"
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "mayor",
+     "do": "hold",
+     "item": "bucket",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "evil",
+     "at": "w4"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "point",
+     "at": "w8"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sand_clump",
+     "name": "streets",
+     "pos": [
+      8,
+      -9,
+      0
+     ],
+     "path": [
+      [
+       "w8",
+       8,
+       -10.5,
+       0,
+       2.5,
+       0
+      ],
+      [
+       "w10",
+       8.5,
+       -9,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "bucket",
+     "name": "buckets",
+     "pos": [
+      9.5,
+      -15,
+      0
+     ],
+     "yaw": 30
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "wide",
+     "az": 10
+    },
+    {
+     "at": "w4",
+     "on": "mayor",
+     "size": "medium",
+     "az": -10
+    },
+    {
+     "at": "w8",
+     "on": [
+      "mayor",
+      "prop:buckets"
+     ],
+     "size": "medium",
+     "az": -25
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "I cut the chain.",
+   "set": "sand_top",
+   "place": {
+    "pell": [
+     8.5,
+     -16,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "hold",
+     "item": "shovel",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "loop",
+     "kind": "swat",
+     "at": "w1",
+     "until": "w3+0.2"
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "furious",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "chain_short",
+     "name": "chain",
+     "pos": [
+      11,
+      -18.5,
+      -5
+     ],
+     "path": [
+      [
+       0,
+       11,
+       -18.5,
+       0,
+       -5,
+       0
+      ],
+      [
+       "w3",
+       11,
+       -18.5,
+       0,
+       -5,
+       0
+      ],
+      [
+       "w3+0.6",
+       11,
+       -18.5,
+       0,
+       -20,
+       0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pell",
+      "prop:chain"
+     ],
+     "size": "medium",
+     "az": 20
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w3",
+     0.8
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Buckets rained down.",
+   "set": "sand_bottom",
+   "place": {
+    "mom": [
+     -3,
+     0,
+     20
+    ],
+    "k3": [
+     4,
+     -1,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "k3",
+     "do": "face",
+     "face": "scream",
+     "at": 0.3
+    }
+   ],
+   "props": [
+    {
+     "prop": "bucket",
+     "name": "buckets",
+     "pos": [
+      0,
+      -3,
+      0
+     ],
+     "path": [
+      [
+       0,
+       0,
+       -3,
+       0,
+       24,
+       0
+      ],
+      [
+       0.6,
+       0,
+       -3,
+       40,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "bucket",
+     "name": "bucket2",
+     "pos": [
+      -6,
+      -5,
+      0
+     ],
+     "path": [
+      [
+       0.15,
+       -6,
+       -5,
+       0,
+       24,
+       0
+      ],
+      [
+       0.75,
+       -6,
+       -5,
+       60,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "bucket",
+     "name": "bucket3",
+     "pos": [
+      6,
+      -6,
+      0
+     ],
+     "path": [
+      [
+       0.3,
+       6,
+       -6,
+       0,
+       24,
+       0
+      ],
+      [
+       0.9,
+       6,
+       -6,
+       80,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "bucket",
+     "name": "bucket4",
+     "pos": [
+      2,
+      -9,
+      0
+     ],
+     "path": [
+      [
+       0.45,
+       2,
+       -9,
+       0,
+       24,
+       0
+      ],
+      [
+       1.05,
+       2,
+       -9,
+       20,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "k3"
+     ],
+     "size": "wide",
+     "height": "ground",
+     "az": 0
+    },
+    {
+     "at": 0.5,
+     "on": "prop:buckets",
+     "size": "close",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.6,
+     0.6
+    ],
+    [
+     "thud",
+     0.9,
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Top Town screamed.",
+   "set": "sand_top",
+   "place": {
+    "lumi": [
+     -3,
+     0,
+     20
+    ],
+    "mayor": [
+     4,
+     -1,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "lumi",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "lumi",
+     "do": "shock",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "shock",
+     "at": 0.1
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "The sand roared through.",
+   "set": "sand_top",
+   "place": {
+    "mayor": [
+     0,
+     -4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "sink",
+     "to": 3.0,
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "sand_clump",
+     "name": "sand",
+     "pos": [
+      -3,
+      -8,
+      0
+     ],
+     "path": [
+      [
+       0,
+       -5,
+       -6,
+       0,
+       0,
+       0
+      ],
+      [
+       1.0,
+       -2,
+       -10,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "sand_clump",
+     "name": "sand2",
+     "pos": [
+      3,
+      -8,
+      0
+     ],
+     "path": [
+      [
+       0.2,
+       5,
+       -6,
+       0,
+       0,
+       0
+      ],
+      [
+       1.2,
+       2,
+       -10,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": 0.5,
+     "on": "prop:sand",
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "And a girl from Top Town slid toward the hole.",
+   "set": "sand_top",
+   "place": {
+    "lumi": [
+     0,
+     -6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lumi",
+     "do": "fall",
+     "direction": -1,
+     "at": "w2"
+    },
+    {
+     "who": "lumi",
+     "do": "slide",
+     "dist": 6,
+     "at": "w5"
+    },
+    {
+     "who": "lumi",
+     "do": "face",
+     "face": "terror",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lumi",
+     "size": "wide",
+     "az": 60
+    },
+    {
+     "at": "w6",
+     "on": "lumi",
+     "size": "wide",
+     "height": "ground",
+     "az": 80
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I grabbed her hand, and we fell together.",
+   "set": "sand_top",
+   "place": {
+    "pell": [
+     3,
+     -10,
+     120
+    ],
+    "lumi": [
+     -0.6,
+     -13.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "run",
+     "to": [
+      0.8,
+      -12.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "furious",
+     "at": 0
+    },
+    {
+     "who": "lumi",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "sink",
+     "to": 7,
+     "at": "w5"
+    },
+    {
+     "who": "lumi",
+     "do": "sink",
+     "to": 7,
+     "at": "w5"
+    }
+   ],
+   "contacts": [
+    [
+     "pell",
+     "lumi",
+     "w2",
+     "end"
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The glass flipped.",
+   "set": "sand_sky",
+   "place": {},
+   "props": [
+    {
+     "prop": "hourglass_big",
+     "name": "glass",
+     "pos": [
+      0,
+      -60,
+      44
+     ],
+     "path": [
+      [
+       0,
+       0,
+       -60,
+       10,
+       44,
+       0
+      ],
+      [
+       1.3,
+       0,
+       -60,
+       10,
+       44,
+       180
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "hg",
+     "pos": [
+      0,
+      -60,
+      0
+     ],
+     "size": [
+      62,
+      62,
+      90
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hg",
+     "size": "wide",
+     "az": -15
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.7
+    ],
+    [
+     "thud",
+     1.3,
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "We're on top now.",
+   "set": "sand_top",
+   "place": {
+    "pell": [
+     0,
+     0,
+     0
+    ],
+    "mom": [
+     -4.8,
+     0,
+     25
+    ],
+    "dad": [
+     -9,
+     -1,
+     20
+    ],
+    "lumi": [
+     4.5,
+     0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "lumi",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "jump",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "dad",
+      "mom",
+      "pell",
+      "lumi"
+     ],
+     "size": "wide",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "And this morning, the first grain of sand hit our roof.",
+   "set": "sand_bottom",
+   "look": "sand",
+   "place": {
+    "pell": [
+     -6,
+     -4,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "pell",
+     "do": "look",
+     "nod": -40,
+     "at": "w6"
+    },
+    {
+     "who": "pell",
+     "do": "face",
+     "face": "terror",
+     "at": "w9"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sand_grain",
+     "name": "grain",
+     "pos": [
+      -11,
+      -12,
+      8
+     ],
+     "scale": 4.0,
+     "path": [
+      [
+       "w4",
+       -11,
+       -12,
+       0,
+       26,
+       0
+      ],
+      [
+       "w9",
+       -11,
+       -12,
+       0,
+       8,
+       0
+      ]
+     ]
+    }
+   ],
+   "not_shown": {
+    "roof": "the shack roof is in the sand_bottom set, framed by the spot shot"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "pell",
+     "size": "medium",
+     "az": 15
+    },
+    {
+     "at": "w7",
+     "on": "prop:grain",
+     "size": "close",
+     "az": 10
+    },
+    {
+     "at": "w10",
+     "on": "pell",
+     "size": "xclose",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w9",
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}

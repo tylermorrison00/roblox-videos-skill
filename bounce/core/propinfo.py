@@ -71,6 +71,16 @@ PROPS = {
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
+    # the hourglass (2026-12-05)
+    "shovel":       dict(size=(0.9, 0.3, 4.0), hand=True, grip=(0.0, -0.6, -1.7)),
+    "bucket":       dict(size=(1.6, 1.6, 1.25), hand=True),
+    "doll":         dict(size=(0.6, 0.45, 1.3), hand=True),
+    "sand_clump":   dict(size=(1.2, 1.2, 1.0)),
+    "sand_grain":   dict(size=(0.4, 0.4, 0.4)),
+    "bucket_chain": dict(size=(1.6, 2.2, 70.0)),
+    "chain_short":  dict(size=(1.6, 1.6, 15.0)),
+    "pulley":       dict(size=(3.4, 3.0, 10.0)),
+    "hourglass_big": dict(size=(61.0, 61.0, 88.0)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 

@@ -1,0 +1,10 @@
+{
+  "use": "Top Town inside the hourglass: white and gold mansions on the sand, the sand hole/funnel to the neck, the gold pulley, the Mayor",
+  "look": "sand",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-16, -10, 16, 8],
+  "regions": [[[-200, -200, 200, -6], "sand"]],
+  "lanes": [[-70, 6.0, 70, 6.0]],
+  "spots": [[-14, -2, 20], [16, -1, -30], [-20, 5, 40], [21, 4, -40]]
+}

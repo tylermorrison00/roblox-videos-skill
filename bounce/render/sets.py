@@ -89,6 +89,17 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
     ambient=dict(color="#b48ad8", strength=0.55),
     sky=[(0.0, "#ffcf8a"), (0.05, "#ff9a62"), (0.2, "#e2607a"), (0.55, "#6a4aa8"), (1.0, "#2d2a6e")],
     clouds=[(0.5, "#d9879a"), (0.75, "#ffd2a8")])
+LOOKS["sand"] = dict(          # inside the hourglass: warm amber light, sandy haze (hourglass video 2026-12-05)
+    exposure=0.05, sat=1.12, contrast=0.05, lift=(0.012, 0.004, 0.0),
+    bloom=0.4, bloom_threshold=0.88, bloom_size=0.6,
+    haze=dict(color="#e9c48a", start=70.0, scale=180.0, max=0.5),
+    dof=((18.0, 0.0), (10.0, 3.0), (5.5, 6.0)),
+    sun=dict(energy=3.0, elev=58.0, az=-30.0, color="#ffe2b0", angle=2.5),
+    ambient=dict(color="#d9b48a", strength=0.6),
+    sky=[(0.0, "#f6d9a6"), (0.15, "#f0c88a"), (0.5, "#d9a86a"), (1.0, "#b88450")],
+    clouds=[(0.5, "#f3d2a0"), (0.75, "#fff0d6")])
+LOOKS["sand_aerial"] = dict(LOOKS["sand"], haze=None, dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)),
+                            sky=[(0.0, "#ffe0b0"), (0.1, "#f7b98a"), (0.4, "#c9876a"), (1.0, "#5b4a8a")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

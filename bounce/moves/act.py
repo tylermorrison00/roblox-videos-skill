@@ -503,6 +503,12 @@ def loop(a, t0, t1, kind="scrub", scene=None):
         ch = {"rarm.swing": (9, 0), "rarm.raise": (9, 1.0)}
         _wave_layer(a, t0 + 2 * F, t1, segs, ch, bounce=0.1, ramp_fr=1.0)
         return t1
+    if kind == "dig":                        # shovelling: lean in, both arms scoop down and throw up (hourglass)
+        pose(a, t0, {"arms.swing": (55, 55), "arms.raise": (-8, 8), "torso.pitch": 14, "head.nod": 12}, dip=False)
+        segs = [(1.0, 2.0, 1.0), (-1.0, 3.0, 2.0)]
+        ch = {"larm.swing": (-28, 0), "rarm.swing": (-28, 0), "torso.pitch": (-12, 0), "head.nod": (-8, 0.5)}
+        _wave_layer(a, t0 + 2 * F, t1, segs, ch, bounce=0.15)
+        return t1
     if kind == "tantrum":
         pose(a, t0, {"arms.raise": (-60, -60), "arms.swing": (170, 170), "arms.twist": (0, 0), "head.nod": -12},
              dip=False)
