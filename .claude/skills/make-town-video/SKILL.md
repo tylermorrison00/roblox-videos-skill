@@ -52,7 +52,13 @@ Then fill in every beat:
 - **Beat 1 is the hook:** the rule happening with big motion from the first frame (run, fall, crash, crowd...).
 - Every object, place and action a line names must be on screen (props, `hold`, verbs). See STORY_PIPELINE.
 - Shots are automatic. Add `"shots"` only to fix a problem. Sizes are `wide`, `medium`, `close`, `xclose`.
-- Busy places get extras automatically; `"life": [walkers, groups]` changes it (`[0, 0]` = nobody).
+- **The town must look full of people (user rule 2026-12-05).** A town has lots of people, so every outdoor or
+  public beat needs 5-8 extras in the background: `"life": [walkers, groups]`, e.g. `[4, 3]` or `[5, 3]`. Use
+  `[0, 0]` (nobody) only for a scene that really is alone (inside a small room, a lonely climb, a close-up where
+  the line says alone). Group scenes (crowd, digging, panic) also put 2-4 extra named people in `place` doing the
+  action. A set without `lanes` gets NO walkers by default, so always write `life` yourself there.
+  When `check` says CLIP (extras walking through each other), fix it with fewer walkers + more groups (groups
+  stand still, so they don't collide), e.g. `[2, 4]`, or by moving the named people; NOT by dropping to 0-1 people.
 - If no set fits a place in the script, you can build one (STORY_PIPELINE "Making and keeping new sets"), or pick
   the closest set. Tell the user which.
 
@@ -74,7 +80,7 @@ python make_video.py check <name>
 
 Fix **every** problem it lists in plan.json, then run it again. What the tags mean and how to fix each is in
 STORY_PIPELINE section 5 (PICTURE, BACK, BLOCK, INSIDE, EDGE, TINY, CLIP, HOOK). Typical fixes: turn people to face
-the camera, move them apart, give a shot a different `az` or size, fewer extras (`life`).
+the camera, move them apart, give a shot a different `az` or size. Never fix CLIP by emptying the town: keep 5-8 extras (see section 3).
 
 ## 6. Preview = the finished video (ONE preview only)
 
