@@ -1,0 +1,30 @@
+{
+ "src": "In This Town, Everyone Has a NeeDoh \ud83d\ude9a #inthistown #needoh #3danimation [ttZN89psG9c].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -1.9,
+  "high_vs_voice_db": -16.5,
+  "sfx_hits_per_min": 21.0,
+  "silences_per_min": 21.0,
+  "voice_pitch_hz": 145.0,
+  "voice_pitch_range_semitones": 11.2,
+  "level_steadiness_db": 8.7
+ },
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 24.0
+ },
+ "sharpness": 1919.0,
+ "background_blur_ratio": 6.82,
+ "flashes_per_min": 0.0,
+ "light_colour_changes_per_min": 15.7,
+ "captions": {
+  "on_screen_pct": 100.0,
+  "centre_y": 0.72,
+  "height": 0.03,
+  "yellow_pct": 0.0,
+  "red_pct": 0.0,
+  "pop_in_ratio": null
+ },
+ "end_vs_start_diff": 127.4
+}

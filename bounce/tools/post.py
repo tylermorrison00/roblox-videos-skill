@@ -42,8 +42,11 @@ STYLES = {
 # "word": one spoken word at a time, lowercase, rounded heavy (user reference "nobody", 2026-11-18):
 # Fredoka Bold, white, thick black stroke, soft drop shadow, pops in.
 WORD_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Fredoka-var.ttf"), (700, 100))] + TITLE_FONTS
-STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 960, stroke=5.0 / 540, track=0.0,
+# 2026-12-06 measured on 17 viral hits: caption text ~3.1 % of frame height (ours was 2.3 %), centre ~68 % down
+# (ours 60 %). Bigger and a little lower. "key" = the same word in yellow (numbers, names, rule words).
+STYLES["word"] = dict(fonts=WORD_FONTS, cap=41.0 / 540, base=0.68, pitch=60 / 960, stroke=5.5 / 540, track=0.0,
                       wrap=0.9, color=(255, 255, 255), pop=True)
+STYLES["key"] = dict(STYLES["word"], color=(255, 214, 10))
 _font_cache = {}
 
 

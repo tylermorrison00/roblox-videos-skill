@@ -26,6 +26,14 @@ no "close enough". If a rule cannot be met, tell the user before rendering.
    the mood says otherwise.
 7. Every outdoor beat has 5-8 extras.
 8. `check` must say 0 problems (including PACE) before the preview.
+10. **Before planning shots, LOOK at the shot reference boards** `my-notes/viral/refs/*.jpg` (read
+   `my-notes/viral/refs/REFS.md` first): real frames from the viral hits, grouped by kind of shot (faces, rule
+   signs, inserts, wide world, action, angles, light, graphic extras, first and last frames). Every shot in the
+   plan names the board it copies. Also read `my-notes/viral/SHOT_NOTES.md` "TOTALS" (what all 17 hits do).
+11. Every rule / number / name / day / time in the script becomes a READABLE picture (sign, counter painted in the
+   set, overlay text, label tag, calendar, clock). Every noun the narrator says gets one insert shot. 20-35 % of
+   shots are still. Escalate the main gag 3-4 times with wider shots. One anchor shot returns 3+ times.
+   Put names, numbers and rule words in `"key_words"` in plan.json so their captions turn yellow.
 9. After the preview, measure it (`my-notes/viral/measure.py --one`) and compare with the bible. Every new mistake
    becomes a new rule in the bible / skills / code, and is synced to the Claude skill folder and GitHub (step 8).
 
@@ -61,6 +69,9 @@ clothes, and they fill the background as extras. Show the user a picture of only
 
 Before the first video in a session, read:
 0. `my-notes/viral/CRAFT_BIBLE.md`: the whole file (how the viral videos are shot; every rule is a MUST).
+   Then `my-notes/viral/refs/REFS.md` and LOOK at every board image in `my-notes/viral/refs/` (10 pictures).
+   Write a shot plan first (one row per line: board, size, angle, what fills the frame, extras/effects), then
+   turn it into plan.json.
 1. `bounce/STORY_PIPELINE.md` (all rules: hooks, sets, props, verbs, checks): the whole file.
 2. The docstring at the top of `bounce/tools/plan_story.py` (the plan.json format and every verb).
 3. `examples/demo/plan.json` (a small working example).

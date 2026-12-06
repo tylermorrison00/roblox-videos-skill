@@ -1,0 +1,30 @@
+{
+ "src": "What if your Cat makes Biscuits. Huss Huss Huss #whatif #cat #animation [ttZN89pxwaM].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -15.5,
+  "high_vs_voice_db": -24.9,
+  "sfx_hits_per_min": 32.9,
+  "silences_per_min": 7.1,
+  "voice_pitch_hz": 172.0,
+  "voice_pitch_range_semitones": 21.0,
+  "level_steadiness_db": 7.5
+ },
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0
+ },
+ "sharpness": 1167.0,
+ "background_blur_ratio": 6.62,
+ "flashes_per_min": 3.9,
+ "light_colour_changes_per_min": 49.4,
+ "captions": {
+  "on_screen_pct": 80.0,
+  "centre_y": 0.6,
+  "height": 0.03,
+  "yellow_pct": 0.0,
+  "red_pct": 0.8,
+  "pop_in_ratio": 1.05
+ },
+ "end_vs_start_diff": 102.0
+}

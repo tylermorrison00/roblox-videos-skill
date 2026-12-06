@@ -542,7 +542,8 @@ for i, fr in enumerate(frames):
         cam.data.dof.keyframe_insert("focus_distance", frame=f)
         if DOF == 0:
             h = 2 * D * math.tan(math.radians(c["fov"]) / 2)
-            px = _interp(dof_table, h)
+            # x0.4: viral hits keep backgrounds readable (centre/edge sharpness ratio ~6, ours was 36 = mush)
+            px = _interp(dof_table, h) * 0.4
             N = auto_fstop(D, c["fov"], px)
             cam.data.dof.aperture_fstop = N if N > 0 else 64.0
             cam.data.dof.keyframe_insert("aperture_fstop", frame=f)

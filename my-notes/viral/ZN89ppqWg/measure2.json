@@ -1,0 +1,30 @@
+{
+ "src": "A Giant Wave Chooses Your Power \ud83c\udf0a #roblox#inthistown #robloxstories #fyp [ttZN89ppqWg].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -15.7,
+  "high_vs_voice_db": -32.7,
+  "sfx_hits_per_min": 25.9,
+  "silences_per_min": 1.1,
+  "voice_pitch_hz": 150.0,
+  "voice_pitch_range_semitones": 16.0,
+  "level_steadiness_db": 7.1
+ },
+ "format": {
+  "w": 1080,
+  "h": 1440,
+  "fps": 60.0
+ },
+ "sharpness": 1301.0,
+ "background_blur_ratio": 6.4,
+ "flashes_per_min": 0.4,
+ "light_colour_changes_per_min": 7.0,
+ "captions": {
+  "on_screen_pct": 98.0,
+  "centre_y": 0.73,
+  "height": 0.037,
+  "yellow_pct": 0.0,
+  "red_pct": 0.0,
+  "pop_in_ratio": 1.0
+ },
+ "end_vs_start_diff": 94.7
+}

@@ -1,0 +1,30 @@
+{
+ "src": "In This Town, My Power Was a Question Mark \u2753 #inthistown #storytime # [ttZN8xDQbtD].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -2.7,
+  "high_vs_voice_db": -22.5,
+  "sfx_hits_per_min": 32.9,
+  "silences_per_min": 23.8,
+  "voice_pitch_hz": 132.0,
+  "voice_pitch_range_semitones": 16.7,
+  "level_steadiness_db": 8.4
+ },
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0
+ },
+ "sharpness": 1099.0,
+ "background_blur_ratio": 7.34,
+ "flashes_per_min": 1.0,
+ "light_colour_changes_per_min": 24.3,
+ "captions": {
+  "on_screen_pct": 98.0,
+  "centre_y": 0.73,
+  "height": 0.042,
+  "yellow_pct": 97.7,
+  "red_pct": 0.5,
+  "pop_in_ratio": 1.0
+ },
+ "end_vs_start_diff": 75.2
+}

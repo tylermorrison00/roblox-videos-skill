@@ -1,0 +1,30 @@
+{
+ "src": "The Last Guardian \ud83e\udebd #roblox #story [ttZN89omxLJ].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -13.3,
+  "high_vs_voice_db": -24.9,
+  "sfx_hits_per_min": 26.1,
+  "silences_per_min": 6.3,
+  "voice_pitch_hz": 155.0,
+  "voice_pitch_range_semitones": 9.9,
+  "level_steadiness_db": 8.4
+ },
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0
+ },
+ "sharpness": 911.0,
+ "background_blur_ratio": 5.66,
+ "flashes_per_min": 8.4,
+ "light_colour_changes_per_min": 40.3,
+ "captions": {
+  "on_screen_pct": 100.0,
+  "centre_y": 0.65,
+  "height": 0.034,
+  "yellow_pct": 0.2,
+  "red_pct": 25.1,
+  "pop_in_ratio": 1.17
+ },
+ "end_vs_start_diff": 104.5
+}

@@ -1,0 +1,30 @@
+{
+ "src": "I healed one burned hand. They sold me for 10 silver. #roblox #roblox [ttZN8xB7V4v].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -18.6,
+  "high_vs_voice_db": -27.6,
+  "sfx_hits_per_min": 31.6,
+  "silences_per_min": 4.3,
+  "voice_pitch_hz": 176.0,
+  "voice_pitch_range_semitones": 14.7,
+  "level_steadiness_db": 8.0
+ },
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0
+ },
+ "sharpness": 411.0,
+ "background_blur_ratio": 5.44,
+ "flashes_per_min": 2.2,
+ "light_colour_changes_per_min": 33.0,
+ "captions": {
+  "on_screen_pct": 98.0,
+  "centre_y": 0.67,
+  "height": 0.033,
+  "yellow_pct": 0.0,
+  "red_pct": 1.4,
+  "pop_in_ratio": 0.98
+ },
+ "end_vs_start_diff": 99.4
+}

@@ -1,0 +1,30 @@
+{
+ "src": "We Never Stop Running \ud83c\udfc3 [ttZN89vM1db].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -19.4,
+  "high_vs_voice_db": -24.6,
+  "sfx_hits_per_min": 30.3,
+  "silences_per_min": 18.1,
+  "voice_pitch_hz": 186.0,
+  "voice_pitch_range_semitones": 16.5,
+  "level_steadiness_db": 7.7
+ },
+ "format": {
+  "w": 1080,
+  "h": 1440,
+  "fps": 30.0
+ },
+ "sharpness": 499.0,
+ "background_blur_ratio": 46.73,
+ "flashes_per_min": 0.6,
+ "light_colour_changes_per_min": 11.6,
+ "captions": {
+  "on_screen_pct": 89.0,
+  "centre_y": 0.76,
+  "height": 0.033,
+  "yellow_pct": 100.0,
+  "red_pct": 0.0,
+  "pop_in_ratio": 1.0
+ },
+ "end_vs_start_diff": 114.5
+}

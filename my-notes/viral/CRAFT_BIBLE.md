@@ -51,7 +51,7 @@ From the shot sheets (Last Guardian, Swim, Lily pad):
 | move | viral share | how much |
 |---|---|---|
 | gentle push in | ~60 % | 6-12 % over the whole shot (not 25 %+, not on every shot) |
-| still / handheld float | ~20 % | none |
+| still / handheld float | 20-35 % | none |
 | pull out | ~15 % | 5-10 %; for reveals of size, loneliness, "everyone else" |
 | pan / orbit / tilt | as needed | follow a walker, reveal a tall thing (tilt up a giant), circle a crowd |
 | crash zoom / shake / punch | only on shocks | the hook, a scream, an impact, a twist line. Max 1 per ~8 s |
@@ -104,8 +104,8 @@ shot to make a story moment (reveal = pull, shock = punch/crash, scale = tilt).
 
 ## 9. Text on screen
 
-- Captions: one word at a time (1-2 words), bold white, black outline, middle-low (~60 % from top),
-  key words (numbers, names, the rule) in red or yellow, a little bigger.
+- Captions: one word at a time (1-2 words), bold white, black outline, ~68 % from top, text ~3.3 % of frame
+  height; key words (numbers, names, the rule) in yellow (see section 12).
 - Big full-screen signs for rules and counters ("TOWN RULE #1", "100 YEARS", "DAY 3", "1 MINUTE").
   The whole sign must fit in frame.
 
@@ -122,7 +122,53 @@ shot to make a story moment (reveal = pull, shock = punch/crash, scale = tilt).
 - First word at 0.0 s (every viral video starts talking immediately).
 - Ending: the last line opens a new door (mystery), the last shot holds 1.5-2 s so it can be read. No moral.
 
-## 12. Story, script, title
+## 12. Everything else (second measuring pass + every shot of all 17 hits looked at, 2026-12-06)
+
+Numbers from `measure2.py` (`<id>/measure2.json`), pictures from `SHOT_NOTES.md` and the boards in `refs/`.
+**Look at the boards in `refs/` (see `refs/REFS.md`) before planning the shots of any video.**
+
+| what | viral (17 hits) | ours (rejected) | rule |
+|---|---|---|---|
+| caption text height | 1.3-4.2 % of frame, median ~3.1 % | 2.3 % | ~3.3 % (code: `post.py` "word" style, done) |
+| caption position | centre 58-78 % down, median ~68 % (1 of 17 at the top) | 60 % | ~68 % down (done) |
+| key words coloured | 5 of 17 mostly yellow; 4 more colour some words | none | numbers, names, rule words yellow (done: "key" style; add `"key_words": [...]` to plan.json) |
+| background blur (centre vs edge sharpness) | 4-13, median ~6 | **36** (mush) | backgrounds readable: blur cut to 40 % (done, `blender_render.py`); fill backgrounds with detail |
+| sound effects | 15-33 hits/min, median ~26 | 31 | ~25 per minute: impacts, whooshes on fast moves, pops on signs, splashes |
+| silences (sound drops) | 0-9/min for most (2 outliers ~22) | 17 | a music bed under the voice ALL the time; drop it only before a twist line |
+| music under voice | low band -27 to -2 dB vs voice, median ~-16 | | music clearly heard but under the voice |
+| narrator pitch | 132-219 Hz, median ~176 | 126 (deep, flat) | a brighter, younger storyteller voice (~160-200 Hz) |
+| narrator pitch range | 10-21 semitones, median ~15.5 | 12.9 | an expressive voice that goes up and down (acting), not flat news reading |
+| white flashes | 0-8/min, median ~2.3 | | flash on magic, a twist, a death; not every line |
+| light/colour changes | 7-49/min, median ~27 | 43 | each place its own colour; don't jump colour every cut inside one place |
+| format | 1080x1920 (some 720x1280), 30 fps (two at 60) | 540x960 preview | as is |
+| loop (end = start) | none of 17 loop | | no loop needed |
+
+From looking at every shot (SHOT_NOTES.md "TOTALS"):
+- **Shot sizes**: 35-55 % close-ups (a face or one object fills the frame), 20-35 % medium, 15-25 % wide/aerial,
+  10-20 % inserts. Faces fill the frame edge to edge in close-ups; top of the head may be cut.
+- **Still shots**: 20-35 % of shots have NO camera move at all. Most others a gentle push; big moves only on shocks.
+- **Every rule / number / name / day / time is a readable picture**: a sign, a counter painted in the set, big
+  overlay text ("DAY 3", "1 MINUTE", "100 FLOORS DOWN"), label tags over heads, a calendar with red X's, a clock,
+  a book page, a TV screen, a billboard. Shown full-frame once, then small in the background again.
+- **Every noun gets an insert**: one shot of just that thing, big and centred.
+- **Escalation in pictures**: the same gag grows 3-4 times (one apple -> a pile -> the room buried -> the town
+  flooded), each step a wider shot.
+- **Anchor shot**: one signature view (the town from above, the shaft, the square with the clock tower) returns
+  3-10 times, each time a little changed (light, crowd, damage).
+- **Character intros**: one CU per person with their trait shown (prop + place + their light colour).
+- **Graphic extras** (we had none): tear drops, heart eyes, "?" marks, sweat drops, comic words ("BONK!"),
+  speech/word bubbles, label tags, glows, particles, smoke puffs on hits.
+- **World**: streets to the horizon, 10-30 extras in every outdoor shot, props everywhere (stalls, bunting, lamps,
+  trees, cars, signs). Even a simple-looking video (plain classic Roblox in a concrete pit) is full of props.
+- **Places**: a new place for almost every sentence that names one; a 60 s video visits 5-8 places.
+- **Light**: warm sun by default; golden sunset for hope; night = blue with WARM windows/lamps (never just dark);
+  danger = one red light; memories = sepia / black-and-white.
+- **Angles**: low on villains/giants, top-down on crowds and the rule object, straight up/down shafts, over the
+  shoulder in talks, through bars/doors/windows for peeking, ground level among a crowd.
+- **Faces**: big decal emotions (open-mouth shock, tears, angry brows, blush, sweat); villains get glowing eyes.
+- **Endings**: a calm face looking at camera or away, a sign/poster, "PART 2" card, or the open question.
+
+## 13. Story, script, title
 
 See VIRAL_BANK.md (12 laws, writing voice, titles) and the town-story-scripts skill. Those are MUST too.
 

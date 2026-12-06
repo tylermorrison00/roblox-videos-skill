@@ -110,12 +110,25 @@ if os.path.exists(cp):                         # show the spoken language
     c = json.load(open(cp, encoding="utf8"))
     words, times = c["words"], c["times"]
 caps = []
+# key words in YELLOW (viral 2026-12-06: 5 of 17 hits colour numbers, names and rule words): digits, number
+# words, names (capitalised mid-sentence) and any word listed in plan.json "key_words".
+NUMS = set("one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred "
+           "thousand million billion first second third last".split())
+try:
+    KEYS = {k.lower() for k in json.load(open(os.path.join(clip, "plan.json"), encoding="utf8")).get("key_words", [])}
+except Exception:
+    KEYS = set()
+prev = "."
 for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
-    text = w.strip('".,!?;:¿¡').lower()
+    raw = w.strip('".,!?;:¿¡')
+    text = raw.lower()
     if text:
-        caps.append([t0, t1, text, "word"])
+        name = raw[:1].isupper() and prev[-1:] not in ".!?" and raw != "I"
+        key = any(ch.isdigit() for ch in text) or text in NUMS or text in KEYS or name
+        caps.append([t0, t1, text, "key" if key else "word"])
+    prev = w
 data = dict(fps=FPS, captions=caps, effects=[])
 post.captions(fdir, data)
 

@@ -1,0 +1,30 @@
+{
+ "src": "What will happen to her  #inthistown #roblox #entertainment #1millio [ttZN89vAkB2].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -10.3,
+  "high_vs_voice_db": -27.5,
+  "sfx_hits_per_min": 20.8,
+  "silences_per_min": 6.9,
+  "voice_pitch_hz": 174.0,
+  "voice_pitch_range_semitones": 21.5,
+  "level_steadiness_db": 7.0
+ },
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0
+ },
+ "sharpness": 729.0,
+ "background_blur_ratio": 9.68,
+ "flashes_per_min": 4.6,
+ "light_colour_changes_per_min": 36.9,
+ "captions": {
+  "on_screen_pct": 98.0,
+  "centre_y": 0.58,
+  "height": 0.025,
+  "yellow_pct": 3.3,
+  "red_pct": 0.0,
+  "pop_in_ratio": 0.91
+ },
+ "end_vs_start_diff": 165.0
+}

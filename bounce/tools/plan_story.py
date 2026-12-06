@@ -67,7 +67,7 @@ AUTO = [("close", "chest", 15), ("medium", "chest", -30), ("close", "chest", -15
 # on every shot" the user hated). (move, amount, drift %/frame), cycled shot by shot so moves vary like a film.
 CAM_MIX = [("push", 0.06, 0.08), ("hold", 0.0, 0.0), ("push", 0.05, 0.10), ("pull", 0.06, 0.08),
            ("push", 0.08, 0.06), ("push", 0.04, 0.08), ("hold", 0.0, 0.0), ("pull", 0.05, 0.10),
-           ("push", 0.06, 0.08), ("push", 0.10, 0.05)]
+           ("push", 0.06, 0.08), ("hold", 0.0, 0.0), ("push", 0.10, 0.05)]   # 3 of 11 still (viral 20-35 %)
 _cam_k = [0]
 
 

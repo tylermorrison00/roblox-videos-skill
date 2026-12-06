@@ -1,0 +1,30 @@
+{
+ "src": "In this town,losing a game means death\u2026 #Roblox #robloxstories #inthi [ttZN89pwXRK].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -17.2,
+  "high_vs_voice_db": -21.4,
+  "sfx_hits_per_min": 28.9,
+  "silences_per_min": 0.5,
+  "voice_pitch_hz": 182.0,
+  "voice_pitch_range_semitones": 10.9,
+  "level_steadiness_db": 6.2
+ },
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0
+ },
+ "sharpness": 1286.0,
+ "background_blur_ratio": 9.13,
+ "flashes_per_min": 3.2,
+ "light_colour_changes_per_min": 19.4,
+ "captions": {
+  "on_screen_pct": 95.0,
+  "centre_y": 0.65,
+  "height": 0.036,
+  "yellow_pct": 91.9,
+  "red_pct": 0.9,
+  "pop_in_ratio": 0.84
+ },
+ "end_vs_start_diff": 57.3
+}

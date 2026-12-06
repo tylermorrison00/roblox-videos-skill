@@ -1,0 +1,30 @@
+{
+ "src": "#\u6885\u6797\u964d\u4e16In my world the only way to graduate is too #robloxstory #roblox [ttZN89vREmF].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -11.9,
+  "high_vs_voice_db": -23.6,
+  "sfx_hits_per_min": 28.3,
+  "silences_per_min": 6.4,
+  "voice_pitch_hz": 178.0,
+  "voice_pitch_range_semitones": 16.4,
+  "level_steadiness_db": 7.2
+ },
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0
+ },
+ "sharpness": 559.0,
+ "background_blur_ratio": 1.12,
+ "flashes_per_min": 2.9,
+ "light_colour_changes_per_min": 27.2,
+ "captions": {
+  "on_screen_pct": 100.0,
+  "centre_y": 0.16,
+  "height": 0.023,
+  "yellow_pct": 2.9,
+  "red_pct": 0.5,
+  "pop_in_ratio": null
+ },
+ "end_vs_start_diff": 77.9
+}

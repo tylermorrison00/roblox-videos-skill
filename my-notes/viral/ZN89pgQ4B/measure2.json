@@ -1,0 +1,30 @@
+{
+ "src": "Pt.2!!! In this town, every kid looks like their dad\u2026.except me\ud83d\ude2d\ud83e\udd40\ud83d\udc94#in [ttZN89pgQ4B].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -17.8,
+  "high_vs_voice_db": -22.8,
+  "sfx_hits_per_min": 24.5,
+  "silences_per_min": 0.0,
+  "voice_pitch_hz": 213.0,
+  "voice_pitch_range_semitones": 17.1,
+  "level_steadiness_db": 4.8
+ },
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0
+ },
+ "sharpness": 464.0,
+ "background_blur_ratio": 6.12,
+ "flashes_per_min": 2.3,
+ "light_colour_changes_per_min": 28.3,
+ "captions": {
+  "on_screen_pct": 92.0,
+  "centre_y": 0.78,
+  "height": 0.022,
+  "yellow_pct": 38.1,
+  "red_pct": 0.0,
+  "pop_in_ratio": 1.0
+ },
+ "end_vs_start_diff": 123.9
+}

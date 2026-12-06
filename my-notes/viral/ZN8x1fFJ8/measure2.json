@@ -1,0 +1,30 @@
+{
+ "src": "In this town, every boy had a crush on the teacher\u2026 but not me \ud83c\udf4e She [ttZN8x1fFJ8].mp4",
+ "sound": {
+  "music_low_vs_voice_db": -22.6,
+  "high_vs_voice_db": -20.0,
+  "sfx_hits_per_min": 25.9,
+  "silences_per_min": 9.1,
+  "voice_pitch_hz": 216.0,
+  "voice_pitch_range_semitones": 17.1,
+  "level_steadiness_db": 8.1
+ },
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0
+ },
+ "sharpness": 700.0,
+ "background_blur_ratio": 6.97,
+ "flashes_per_min": 4.6,
+ "light_colour_changes_per_min": 35.0,
+ "captions": {
+  "on_screen_pct": 62.0,
+  "centre_y": 0.61,
+  "height": 0.039,
+  "yellow_pct": 26.9,
+  "red_pct": 1.0,
+  "pop_in_ratio": 1.0
+ },
+ "end_vs_start_diff": 78.5
+}
