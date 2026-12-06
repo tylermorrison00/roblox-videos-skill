@@ -1,0 +1,133 @@
+{
+ "src": "In This Town, Everyone Has a NeeDoh \ud83d\ude9a #inthistown #needoh #3danimation [ttZN89psG9c].mp4",
+ "duration": 68.7,
+ "shots": 5,
+ "shot_len": {
+  "mean": 13.73,
+  "median": 9.66,
+  "p10": 2.99,
+  "p90": 28.41,
+  "under_1s_pct": 0.0,
+  "over_3s_pct": 80.0
+ },
+ "camera_moves_pct": {
+  "pan": 100.0,
+  "shake": 100.0,
+  "tilt": 60.0,
+  "roll": 60.0,
+  "push_in": 60.0,
+  "pull_out": 20.0
+ },
+ "zoom_per_shot_median": 1.321,
+ "push_in_strength_median": 1.779,
+ "inner_motion_median": 0.0027,
+ "transitions_pct": {
+  "hard": 75.0,
+  "crossfade": 25.0
+ },
+ "picture": {
+  "bright": 0.487,
+  "contrast": 0.191,
+  "sat": 0.505,
+  "warm": -0.028
+ },
+ "voice": {
+  "words": 231,
+  "wps_overall": 3.38,
+  "wps_while_talking": 3.38,
+  "pause_mean": 0.0,
+  "pauses_over_0_4s": 0,
+  "first_word_at": 0.0,
+  "sentence_words_mean": 10.0,
+  "sentence_words_median": 11.0,
+  "sentences_1_to_4_words_pct": 26.1,
+  "sentences": 23
+ },
+ "sound": {
+  "lufs": -14.1,
+  "lra": 3.6,
+  "rms_p90_db": -13.6
+ },
+ "per_shot": [
+  {
+   "t0": 0.0,
+   "dur": 16.42,
+   "zoom": 1.013,
+   "zoom_per_s": 1.001,
+   "pan_x": 5.288,
+   "pan_y": 0.36,
+   "roll_deg": 53.8,
+   "shake": 0.1658,
+   "inner_motion": 0.0027,
+   "bright": 0.501,
+   "contrast": 0.167,
+   "sat": 0.334,
+   "warm": -0.028,
+   "move": "pan+tilt+roll+shake"
+  },
+  {
+   "t0": 16.42,
+   "dur": 36.41,
+   "zoom": 1.779,
+   "zoom_per_s": 1.016,
+   "pan_x": -0.161,
+   "pan_y": 0.061,
+   "roll_deg": 20.26,
+   "shake": 0.1733,
+   "inner_motion": 0.0031,
+   "bright": 0.487,
+   "contrast": 0.191,
+   "sat": 0.289,
+   "warm": 0.018,
+   "move": "push_in+pan+roll+shake"
+  },
+  {
+   "t0": 52.83,
+   "dur": 3.59,
+   "zoom": 1.321,
+   "zoom_per_s": 1.081,
+   "pan_x": -0.096,
+   "pan_y": -0.405,
+   "roll_deg": -1.13,
+   "shake": 0.0635,
+   "inner_motion": 0.0031,
+   "bright": 0.493,
+   "contrast": 0.174,
+   "sat": 0.505,
+   "warm": 0.034,
+   "move": "push_in+pan+tilt+shake"
+  },
+  {
+   "t0": 56.42,
+   "dur": 9.66,
+   "zoom": 0.9,
+   "zoom_per_s": 0.989,
+   "pan_x": -0.239,
+   "pan_y": 0.055,
+   "roll_deg": 2.84,
+   "shake": 0.0402,
+   "inner_motion": 0.0011,
+   "bright": 0.39,
+   "contrast": 0.223,
+   "sat": 0.518,
+   "warm": -0.077,
+   "move": "pull_out+pan+shake"
+  },
+  {
+   "t0": 66.08,
+   "dur": 2.59,
+   "zoom": 6.848,
+   "zoom_per_s": 2.104,
+   "pan_x": 0.329,
+   "pan_y": -6.37,
+   "roll_deg": 22.39,
+   "shake": 1.1317,
+   "inner_motion": 0.0013,
+   "bright": 0.357,
+   "contrast": 0.225,
+   "sat": 0.572,
+   "warm": -0.079,
+   "move": "push_in+pan+tilt+roll+shake"
+  }
+ ]
+}

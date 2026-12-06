@@ -102,21 +102,24 @@ twist, the last line. Short and in the user's language. Let them pick; ask at mo
 
 | thing | target |
 |---|---|
-| length | default **61-65 s** (user decision 2026-12-05; ~270 words); longer only if the user asks |
-| narration pace | about 4.3 words per second, no pauses over 0.8 s |
+| length | default **61-65 s** (user decision 2026-12-05) = **200-230 words**; longer only if the user asks |
+| narration pace | **3.2-3.7 words per second** (measured median of the 17 hits: 3.5). The old 4.3 made our rejected video "too fast, nobody can follow" (user, 2026-12-06). The voice is never sped up |
+| sentences | median 5-7 words; 25-45 % are 1-4 words |
+| line on screen (beat) | 5-9 words, 1.4-2.6 s. Never a line under 0.8 s: merge tiny lines |
 | first sentence | 14 words or fewer, the world + its stake |
-| shots | a new picture every 1.5-1.7 s (the hits' average) |
+| shots | median 1.3-1.7 s, at most 30 % under 1 s (my-notes/viral/CRAFT_BIBLE.md) |
 | narrator | first person ("I") |
-| ending | stop on the last word |
+| ending | stop on the last word; the last shot holds 1.5-2 s |
 
-| video | words | shots |
-|---|---|---|
-| 60 s | 260 | 38 |
-| 90 s | 390 | 56 |
-| 120 s | 520 | 75 |
-| 150 s | 650 | 94 |
+| video | words | lines (beats) | shots |
+|---|---|---|---|
+| 63 s | 215 | 28-34 | 40-45 |
+| 90 s | 315 | 40-48 | 56-62 |
+| 120 s | 420 | 55-62 | 75-82 |
+| 150 s | 525 | 68-78 | 94-100 |
 
-Count the words; don't estimate. Stay within 5%.
+Count the words; don't estimate. Stay within 5%. Over the budget = cut words, never ask for a faster voice.
+Fewer words also means every line has time to be SEEN: the picture needs ~1.5 s to read.
 
 ## 4. Beat map (for ~120 s; scale to the length; at 61-65 s: 2 world jokes, one failed try, keep twist + sacrifice + last line)
 

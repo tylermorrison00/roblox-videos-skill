@@ -102,7 +102,7 @@ PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs)
 def make(clip, provider=None, voice=None, speed=None):
     cfg = settings.load()["voice"]
     provider = provider or cfg.get("provider", "edge")
-    speed = float(speed or cfg.get("speed", 1.1))
+    speed = float(speed or cfg.get("speed", 1.0))
     text = open(os.path.join(clip, "script.txt"), encoding="utf8").read().strip()
     out_dir = os.path.join(clip, "audio")
     os.makedirs(out_dir, exist_ok=True)
@@ -145,3 +145,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

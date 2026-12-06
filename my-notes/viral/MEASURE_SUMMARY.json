@@ -1,0 +1,905 @@
+{
+ "ZN89omxLJ": {
+  "src": "The Last Guardian \ud83e\udebd #roblox #story [ttZN89omxLJ].mp4",
+  "duration": 142.7,
+  "shots": 95,
+  "shot_len": {
+   "mean": 1.5,
+   "median": 1.37,
+   "p10": 0.74,
+   "p90": 2.36,
+   "under_1s_pct": 24.2,
+   "over_3s_pct": 4.2
+  },
+  "camera_moves_pct": {
+   "shake": 72.3,
+   "push_in": 54.3,
+   "tilt": 40.4,
+   "pan": 28.7,
+   "roll": 17.0,
+   "pull_out": 12.8,
+   "still": 11.7
+  },
+  "zoom_per_shot_median": 1.05,
+  "push_in_strength_median": 1.086,
+  "inner_motion_median": 0.0021,
+  "transitions_pct": {
+   "flash": 2.1,
+   "crossfade": 5.3,
+   "hard": 92.6
+  },
+  "picture": {
+   "bright": 0.408,
+   "contrast": 0.294,
+   "sat": 0.592,
+   "warm": 0.121
+  },
+  "voice": {
+   "words": 501,
+   "wps_overall": 3.53,
+   "wps_while_talking": 3.54,
+   "pause_mean": 0.01,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 8.8,
+   "sentence_words_median": 7.0,
+   "sentences_1_to_4_words_pct": 17.2,
+   "sentences": 58
+  },
+  "sound": {
+   "lufs": -15.2,
+   "lra": 3.3,
+   "rms_p90_db": -14.7
+  }
+ },
+ "ZN89p9YWB": {
+  "src": "In this town we live on A GIANT lilly pad... #entertainment #inthisci [ttZN89p9YWB].mp4",
+  "duration": 119.2,
+  "shots": 75,
+  "shot_len": {
+   "mean": 1.59,
+   "median": 1.3,
+   "p10": 0.73,
+   "p90": 2.09,
+   "under_1s_pct": 32.0,
+   "over_3s_pct": 5.3
+  },
+  "camera_moves_pct": {
+   "shake": 96.0,
+   "pan": 90.7,
+   "tilt": 90.7,
+   "push_in": 77.3,
+   "roll": 72.0,
+   "pull_out": 9.3
+  },
+  "zoom_per_shot_median": 1.123,
+  "push_in_strength_median": 1.172,
+  "inner_motion_median": 0.0159,
+  "transitions_pct": {
+   "hard": 48.6,
+   "crossfade": 51.4
+  },
+  "picture": {
+   "bright": 0.597,
+   "contrast": 0.156,
+   "sat": 0.419,
+   "warm": 0.061
+  },
+  "voice": {
+   "words": 495,
+   "wps_overall": 4.18,
+   "wps_while_talking": 4.18,
+   "pause_mean": 0.0,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 9.2,
+   "sentence_words_median": 9.5,
+   "sentences_1_to_4_words_pct": 16.7,
+   "sentences": 54
+  },
+  "sound": {
+   "lufs": -19.2,
+   "lra": 1.8,
+   "rms_p90_db": -19.6
+  }
+ },
+ "ZN89pgQ4B": {
+  "src": "Pt.2!!! In this town, every kid looks like their dad\u2026.except me\ud83d\ude2d\ud83e\udd40\ud83d\udc94#in [ttZN89pgQ4B].mp4",
+  "duration": 78.5,
+  "shots": 51,
+  "shot_len": {
+   "mean": 1.54,
+   "median": 1.6,
+   "p10": 0.6,
+   "p90": 2.63,
+   "under_1s_pct": 29.4,
+   "over_3s_pct": 5.9
+  },
+  "camera_moves_pct": {
+   "shake": 61.7,
+   "still": 36.2,
+   "push_in": 27.7,
+   "pan": 25.5,
+   "tilt": 17.0,
+   "roll": 4.3,
+   "pull_out": 2.1
+  },
+  "zoom_per_shot_median": 1.002,
+  "push_in_strength_median": 1.117,
+  "inner_motion_median": 0.0009,
+  "transitions_pct": {
+   "crossfade": 26.0,
+   "hard": 74.0
+  },
+  "picture": {
+   "bright": 0.488,
+   "contrast": 0.229,
+   "sat": 0.463,
+   "warm": 0.135
+  },
+  "voice": {
+   "words": 236,
+   "wps_overall": 3.03,
+   "wps_while_talking": 3.04,
+   "pause_mean": 0.01,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 6.4,
+   "sentence_words_median": 6.0,
+   "sentences_1_to_4_words_pct": 40.5,
+   "sentences": 37
+  },
+  "sound": {
+   "lufs": -19.0,
+   "lra": 2.5,
+   "rms_p90_db": -19.2
+  }
+ },
+ "ZN89pnoVB": {
+  "src": "BUT DOES SHE HATE ME #roblox #storytelling [ttZN89pnoVB].mp4",
+  "duration": 31.8,
+  "shots": 17,
+  "shot_len": {
+   "mean": 1.87,
+   "median": 1.9,
+   "p10": 0.79,
+   "p90": 2.98,
+   "under_1s_pct": 17.6,
+   "over_3s_pct": 11.8
+  },
+  "camera_moves_pct": {
+   "shake": 100.0,
+   "pan": 82.4,
+   "tilt": 82.4,
+   "push_in": 82.4,
+   "roll": 35.3,
+   "pull_out": 17.6
+  },
+  "zoom_per_shot_median": 1.596,
+  "push_in_strength_median": 1.721,
+  "inner_motion_median": 0.0059,
+  "transitions_pct": {
+   "hard": 87.5,
+   "crossfade": 12.5
+  },
+  "picture": {
+   "bright": 0.426,
+   "contrast": 0.215,
+   "sat": 0.614,
+   "warm": -0.103
+  },
+  "voice": {
+   "words": 154,
+   "wps_overall": 4.83,
+   "wps_while_talking": 4.83,
+   "pause_mean": 0.0,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 7.1,
+   "sentence_words_median": 6.5,
+   "sentences_1_to_4_words_pct": 31.8,
+   "sentences": 22
+  },
+  "sound": {
+   "lufs": -14.2,
+   "lra": 2.2,
+   "rms_p90_db": -14.0
+  }
+ },
+ "ZN89ppqWg": {
+  "src": "A Giant Wave Chooses Your Power \ud83c\udf0a #roblox#inthistown #robloxstories #fyp [ttZN89ppqWg].mp4",
+  "duration": 162.0,
+  "shots": 46,
+  "shot_len": {
+   "mean": 3.52,
+   "median": 2.97,
+   "p10": 1.84,
+   "p90": 5.92,
+   "under_1s_pct": 2.2,
+   "over_3s_pct": 47.8
+  },
+  "camera_moves_pct": {
+   "shake": 89.1,
+   "tilt": 73.9,
+   "pan": 69.6,
+   "roll": 56.5,
+   "push_in": 54.3,
+   "pull_out": 30.4,
+   "still": 2.2
+  },
+  "zoom_per_shot_median": 1.062,
+  "push_in_strength_median": 1.292,
+  "inner_motion_median": 0.0047,
+  "transitions_pct": {
+   "crossfade": 8.9,
+   "hard": 91.1
+  },
+  "picture": {
+   "bright": 0.498,
+   "contrast": 0.204,
+   "sat": 0.337,
+   "warm": 0.026
+  },
+  "voice": {
+   "words": 666,
+   "wps_overall": 4.11,
+   "wps_while_talking": 4.13,
+   "pause_mean": 0.01,
+   "pauses_over_0_4s": 1,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 11.9,
+   "sentence_words_median": 12.0,
+   "sentences_1_to_4_words_pct": 8.9,
+   "sentences": 56
+  },
+  "sound": {
+   "lufs": -14.8,
+   "lra": 1.6,
+   "rms_p90_db": -14.6
+  }
+ },
+ "ZN89psG9c": {
+  "src": "In This Town, Everyone Has a NeeDoh \ud83d\ude9a #inthistown #needoh #3danimation [ttZN89psG9c].mp4",
+  "duration": 68.7,
+  "shots": 5,
+  "shot_len": {
+   "mean": 13.73,
+   "median": 9.66,
+   "p10": 2.99,
+   "p90": 28.41,
+   "under_1s_pct": 0.0,
+   "over_3s_pct": 80.0
+  },
+  "camera_moves_pct": {
+   "pan": 100.0,
+   "shake": 100.0,
+   "tilt": 60.0,
+   "roll": 60.0,
+   "push_in": 60.0,
+   "pull_out": 20.0
+  },
+  "zoom_per_shot_median": 1.321,
+  "push_in_strength_median": 1.779,
+  "inner_motion_median": 0.0027,
+  "transitions_pct": {
+   "hard": 75.0,
+   "crossfade": 25.0
+  },
+  "picture": {
+   "bright": 0.487,
+   "contrast": 0.191,
+   "sat": 0.505,
+   "warm": -0.028
+  },
+  "voice": {
+   "words": 231,
+   "wps_overall": 3.38,
+   "wps_while_talking": 3.38,
+   "pause_mean": 0.0,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 10.0,
+   "sentence_words_median": 11.0,
+   "sentences_1_to_4_words_pct": 26.1,
+   "sentences": 23
+  },
+  "sound": {
+   "lufs": -14.1,
+   "lra": 3.6,
+   "rms_p90_db": -13.6
+  }
+ },
+ "ZN89pT1R3": {
+  "src": "Nobody Else Could Swim \ud83d\ude30 [ttZN89pT1R3].mp4",
+  "duration": 118.6,
+  "shots": 80,
+  "shot_len": {
+   "mean": 1.48,
+   "median": 1.27,
+   "p10": 0.68,
+   "p90": 2.38,
+   "under_1s_pct": 30.0,
+   "over_3s_pct": 5.0
+  },
+  "camera_moves_pct": {
+   "shake": 80.8,
+   "push_in": 59.0,
+   "tilt": 53.8,
+   "pan": 38.5,
+   "roll": 23.1,
+   "pull_out": 12.8,
+   "still": 9.0
+  },
+  "zoom_per_shot_median": 1.065,
+  "push_in_strength_median": 1.132,
+  "inner_motion_median": 0.0034,
+  "transitions_pct": {
+   "hard": 93.7,
+   "crossfade": 6.3
+  },
+  "picture": {
+   "bright": 0.566,
+   "contrast": 0.18,
+   "sat": 0.677,
+   "warm": -0.167
+  },
+  "voice": {
+   "words": 458,
+   "wps_overall": 3.86,
+   "wps_while_talking": 3.86,
+   "pause_mean": 0.0,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 10.2,
+   "sentence_words_median": 9.0,
+   "sentences_1_to_4_words_pct": 17.8,
+   "sentences": 45
+  },
+  "sound": {
+   "lufs": -10.6,
+   "lra": 2.2,
+   "rms_p90_db": -10.9
+  }
+ },
+ "ZN89pwXRK": {
+  "src": "In this town,losing a game means death\u2026 #Roblox #robloxstories #inthi [ttZN89pwXRK].mp4",
+  "duration": 114.1,
+  "shots": 74,
+  "shot_len": {
+   "mean": 1.54,
+   "median": 1.67,
+   "p10": 0.35,
+   "p90": 2.51,
+   "under_1s_pct": 28.4,
+   "over_3s_pct": 4.1
+  },
+  "camera_moves_pct": {
+   "push_in": 72.1,
+   "shake": 51.5,
+   "tilt": 47.1,
+   "pan": 30.9,
+   "still": 13.2,
+   "roll": 13.2,
+   "pull_out": 4.4
+  },
+  "zoom_per_shot_median": 1.066,
+  "push_in_strength_median": 1.096,
+  "inner_motion_median": 0.0015,
+  "transitions_pct": {
+   "hard": 91.8,
+   "crossfade": 8.2
+  },
+  "picture": {
+   "bright": 0.565,
+   "contrast": 0.22,
+   "sat": 0.33,
+   "warm": -0.028
+  },
+  "voice": {
+   "words": 537,
+   "wps_overall": 4.71,
+   "wps_while_talking": 4.71,
+   "pause_mean": 0.0,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 7.8,
+   "sentence_words_median": 6.0,
+   "sentences_1_to_4_words_pct": 30.4,
+   "sentences": 69
+  },
+  "sound": {
+   "lufs": -13.7,
+   "lra": 1.4,
+   "rms_p90_db": -14.3
+  }
+ },
+ "ZN89pxwaM": {
+  "src": "What if your Cat makes Biscuits. Huss Huss Huss #whatif #cat #animation [ttZN89pxwaM].mp4",
+  "duration": 76.4,
+  "shots": 88,
+  "shot_len": {
+   "mean": 0.87,
+   "median": 0.86,
+   "p10": 0.32,
+   "p90": 1.34,
+   "under_1s_pct": 62.5,
+   "over_3s_pct": 1.1
+  },
+  "camera_moves_pct": {
+   "shake": 76.9,
+   "push_in": 60.3,
+   "tilt": 59.0,
+   "pan": 48.7,
+   "roll": 28.2,
+   "pull_out": 16.7,
+   "still": 10.3
+  },
+  "zoom_per_shot_median": 1.067,
+  "push_in_strength_median": 1.129,
+  "inner_motion_median": 0.0053,
+  "transitions_pct": {
+   "crossfade": 27.6,
+   "hard": 72.4
+  },
+  "picture": {
+   "bright": 0.464,
+   "contrast": 0.222,
+   "sat": 0.574,
+   "warm": 0.162
+  },
+  "voice": {
+   "words": 158,
+   "wps_overall": 2.11,
+   "wps_while_talking": 2.18,
+   "pause_mean": 0.08,
+   "pauses_over_0_4s": 1,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 7.2,
+   "sentence_words_median": 6.0,
+   "sentences_1_to_4_words_pct": 36.4,
+   "sentences": 22
+  },
+  "sound": {
+   "lufs": -13.3,
+   "lra": 6.8,
+   "rms_p90_db": -12.9,
+   "speech_db": -20.3,
+   "gap_db": -12.8,
+   "bed_below_voice_db": -7.5
+  }
+ },
+ "ZN89vAkB2": {
+  "src": "What will happen to her  #inthistown #roblox #entertainment #1millio [ttZN89vAkB2].mp4",
+  "duration": 25.9,
+  "shots": 26,
+  "shot_len": {
+   "mean": 1.0,
+   "median": 0.9,
+   "p10": 0.64,
+   "p90": 1.3,
+   "under_1s_pct": 61.5,
+   "over_3s_pct": 0.0
+  },
+  "camera_moves_pct": {
+   "push_in": 84.6,
+   "shake": 73.1,
+   "tilt": 61.5,
+   "pan": 26.9,
+   "roll": 11.5,
+   "still": 3.8
+  },
+  "zoom_per_shot_median": 1.093,
+  "push_in_strength_median": 1.103,
+  "inner_motion_median": 0.0022,
+  "transitions_pct": {
+   "hard": 92.0,
+   "crossfade": 8.0
+  },
+  "picture": {
+   "bright": 0.568,
+   "contrast": 0.22,
+   "sat": 0.302,
+   "warm": 0.026
+  },
+  "voice": {
+   "words": 108,
+   "wps_overall": 4.43,
+   "wps_while_talking": 4.43,
+   "pause_mean": 0.0,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 12.0,
+   "sentence_words_median": 13.0,
+   "sentences_1_to_4_words_pct": 11.1,
+   "sentences": 9
+  },
+  "sound": {
+   "lufs": -19.3,
+   "lra": 2.4,
+   "rms_p90_db": -18.8,
+   "speech_db": -23.8,
+   "gap_db": -18.9,
+   "bed_below_voice_db": -4.9
+  }
+ },
+ "ZN89vM1db": {
+  "src": "We Never Stop Running \ud83c\udfc3 [ttZN89vM1db].mp4",
+  "duration": 92.9,
+  "shots": 19,
+  "shot_len": {
+   "mean": 4.89,
+   "median": 2.57,
+   "p10": 1.09,
+   "p90": 14.0,
+   "under_1s_pct": 10.5,
+   "over_3s_pct": 47.4
+  },
+  "camera_moves_pct": {
+   "tilt": 84.2,
+   "shake": 78.9,
+   "roll": 57.9,
+   "pan": 52.6,
+   "push_in": 47.4,
+   "pull_out": 36.8,
+   "still": 5.3
+  },
+  "zoom_per_shot_median": 1.031,
+  "push_in_strength_median": 1.314,
+  "inner_motion_median": 0.0045,
+  "transitions_pct": {
+   "hard": 94.4,
+   "crossfade": 5.6
+  },
+  "picture": {
+   "bright": 0.57,
+   "contrast": 0.12,
+   "sat": 0.242,
+   "warm": 0.022
+  },
+  "voice": {
+   "words": 303,
+   "wps_overall": 3.33,
+   "wps_while_talking": 3.48,
+   "pause_mean": 0.13,
+   "pauses_over_0_4s": 2,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 6.9,
+   "sentence_words_median": 6.0,
+   "sentences_1_to_4_words_pct": 29.5,
+   "sentences": 44
+  },
+  "sound": {
+   "lufs": -14.2,
+   "lra": 2.5,
+   "rms_p90_db": -14.7,
+   "speech_db": -19.2,
+   "gap_db": -38.9,
+   "bed_below_voice_db": 19.7
+  }
+ },
+ "ZN89vREmF": {
+  "src": "#\u6885\u6797\u964d\u4e16In my world the only way to graduate is too #robloxstory #roblox [ttZN89vREmF].mp4",
+  "duration": 441.5,
+  "shots": 266,
+  "shot_len": {
+   "mean": 1.66,
+   "median": 1.54,
+   "p10": 0.46,
+   "p90": 2.93,
+   "under_1s_pct": 28.9,
+   "over_3s_pct": 9.0
+  },
+  "camera_moves_pct": {
+   "shake": 84.8,
+   "push_in": 64.8,
+   "tilt": 50.0,
+   "pan": 40.6,
+   "roll": 16.0,
+   "still": 11.5,
+   "pull_out": 5.7
+  },
+  "zoom_per_shot_median": 1.086,
+  "push_in_strength_median": 1.153,
+  "inner_motion_median": 0.0013,
+  "transitions_pct": {
+   "crossfade": 4.5,
+   "hard": 83.8,
+   "flash": 2.6,
+   "black": 9.1
+  },
+  "picture": {
+   "bright": 0.336,
+   "contrast": 0.26,
+   "sat": 0.559,
+   "warm": 0.112
+  },
+  "voice": {
+   "words": 1886,
+   "wps_overall": 4.28,
+   "wps_while_talking": 4.28,
+   "pause_mean": 0.0,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 8.3,
+   "sentence_words_median": 7.0,
+   "sentences_1_to_4_words_pct": 30.3,
+   "sentences": 228
+  },
+  "sound": {
+   "lufs": -19.0,
+   "lra": 9.1,
+   "rms_p90_db": -17.9
+  }
+ },
+ "ZN8x1fFJ8": {
+  "src": "In this town, every boy had a crush on the teacher\u2026 but not me \ud83c\udf4e She [ttZN8x1fFJ8].mp4",
+  "duration": 78.7,
+  "shots": 75,
+  "shot_len": {
+   "mean": 1.05,
+   "median": 0.94,
+   "p10": 0.61,
+   "p90": 1.67,
+   "under_1s_pct": 50.7,
+   "over_3s_pct": 0.0
+  },
+  "camera_moves_pct": {
+   "shake": 91.8,
+   "tilt": 74.0,
+   "push_in": 71.2,
+   "pan": 56.2,
+   "roll": 34.2,
+   "pull_out": 12.3,
+   "still": 1.4
+  },
+  "zoom_per_shot_median": 1.12,
+  "push_in_strength_median": 1.168,
+  "inner_motion_median": 0.0054,
+  "transitions_pct": {
+   "crossfade": 29.7,
+   "hard": 70.3
+  },
+  "picture": {
+   "bright": 0.556,
+   "contrast": 0.187,
+   "sat": 0.534,
+   "warm": 0.212
+  },
+  "voice": {
+   "words": 144,
+   "wps_overall": 1.91,
+   "wps_while_talking": 2.26,
+   "pause_mean": 0.43,
+   "pauses_over_0_4s": 6,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 5.8,
+   "sentence_words_median": 4.0,
+   "sentences_1_to_4_words_pct": 56.0,
+   "sentences": 25
+  },
+  "sound": {
+   "lufs": -14.3,
+   "lra": 6.7,
+   "rms_p90_db": -14.7,
+   "speech_db": -20.7,
+   "gap_db": -30.0,
+   "bed_below_voice_db": 9.3
+  }
+ },
+ "ZN8x1HadU": {
+  "src": "The Food Platform Came Down Empty \ud83c\udf54 #roblox #robloxstory [ttZN8x1HadU].mp4",
+  "duration": 173.6,
+  "shots": 117,
+  "shot_len": {
+   "mean": 1.48,
+   "median": 1.4,
+   "p10": 0.82,
+   "p90": 2.2,
+   "under_1s_pct": 17.1,
+   "over_3s_pct": 0.0
+  },
+  "camera_moves_pct": {
+   "push_in": 56.6,
+   "still": 31.0,
+   "shake": 29.2,
+   "tilt": 20.4,
+   "roll": 10.6,
+   "pan": 8.8,
+   "pull_out": 3.5
+  },
+  "zoom_per_shot_median": 1.044,
+  "push_in_strength_median": 1.058,
+  "inner_motion_median": 0.001,
+  "transitions_pct": {
+   "crossfade": 10.3,
+   "hard": 88.8,
+   "black": 0.9
+  },
+  "picture": {
+   "bright": 0.35,
+   "contrast": 0.222,
+   "sat": 0.472,
+   "warm": 0.115
+  },
+  "voice": {
+   "words": 570,
+   "wps_overall": 3.29,
+   "wps_while_talking": 3.29,
+   "pause_mean": 0.0,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 9.1,
+   "sentence_words_median": 7.0,
+   "sentences_1_to_4_words_pct": 25.4,
+   "sentences": 63
+  },
+  "sound": {
+   "lufs": -14.6,
+   "lra": 2.1,
+   "rms_p90_db": -14.6
+  }
+ },
+ "ZN8xB7V4v": {
+  "src": "I healed one burned hand. They sold me for 10 silver. #roblox #roblox [ttZN8xB7V4v].mp4",
+  "duration": 167.2,
+  "shots": 100,
+  "shot_len": {
+   "mean": 1.67,
+   "median": 1.48,
+   "p10": 0.4,
+   "p90": 3.16,
+   "under_1s_pct": 34.0,
+   "over_3s_pct": 13.0
+  },
+  "camera_moves_pct": {
+   "push_in": 60.9,
+   "shake": 39.1,
+   "tilt": 27.2,
+   "still": 22.8,
+   "pan": 19.6,
+   "roll": 16.3,
+   "pull_out": 7.6
+  },
+  "zoom_per_shot_median": 1.046,
+  "push_in_strength_median": 1.066,
+  "inner_motion_median": 0.0014,
+  "transitions_pct": {
+   "black": 3.0,
+   "hard": 81.8,
+   "crossfade": 15.2
+  },
+  "picture": {
+   "bright": 0.277,
+   "contrast": 0.188,
+   "sat": 0.649,
+   "warm": 0.067
+  },
+  "voice": {
+   "words": 513,
+   "wps_overall": 3.08,
+   "wps_while_talking": 3.1,
+   "pause_mean": 0.02,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 5.7,
+   "sentence_words_median": 5.0,
+   "sentences_1_to_4_words_pct": 45.6,
+   "sentences": 90
+  },
+  "sound": {
+   "lufs": -16.4,
+   "lra": 2.8,
+   "rms_p90_db": -16.1,
+   "speech_db": -22.0,
+   "gap_db": -34.7,
+   "bed_below_voice_db": 12.7
+  }
+ },
+ "ZN8xDPPuv": {
+  "src": "TikTok video #7715093472075582734 [ttZN8xDPPuv].mp4",
+  "duration": 131.4,
+  "shots": 45,
+  "shot_len": {
+   "mean": 2.92,
+   "median": 2.43,
+   "p10": 0.79,
+   "p90": 5.19,
+   "under_1s_pct": 15.6,
+   "over_3s_pct": 46.7
+  },
+  "camera_moves_pct": {
+   "tilt": 81.4,
+   "shake": 76.7,
+   "push_in": 58.1,
+   "pan": 58.1,
+   "roll": 37.2,
+   "pull_out": 27.9,
+   "still": 7.0
+  },
+  "zoom_per_shot_median": 1.177,
+  "push_in_strength_median": 1.297,
+  "inner_motion_median": 0.004,
+  "transitions_pct": {
+   "hard": 84.1,
+   "crossfade": 15.9
+  },
+  "picture": {
+   "bright": 0.426,
+   "contrast": 0.209,
+   "sat": 0.493,
+   "warm": -0.113
+  },
+  "voice": {
+   "words": 463,
+   "wps_overall": 3.58,
+   "wps_while_talking": 3.58,
+   "pause_mean": 0.0,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 7.2,
+   "sentence_words_median": 6.0,
+   "sentences_1_to_4_words_pct": 30.8,
+   "sentences": 65
+  },
+  "sound": {
+   "lufs": -9.8,
+   "lra": 1.5,
+   "rms_p90_db": -10.3,
+   "speech_db": -13.6,
+   "gap_db": -19.5,
+   "bed_below_voice_db": 5.9
+  }
+ },
+ "ZN8xDQbtD": {
+  "src": "In This Town, My Power Was a Question Mark \u2753 #inthistown #storytime # [ttZN8xDQbtD].mp4",
+  "duration": 125.8,
+  "shots": 77,
+  "shot_len": {
+   "mean": 1.63,
+   "median": 1.7,
+   "p10": 0.64,
+   "p90": 2.73,
+   "under_1s_pct": 27.3,
+   "over_3s_pct": 6.5
+  },
+  "camera_moves_pct": {
+   "push_in": 66.2,
+   "tilt": 28.4,
+   "shake": 28.4,
+   "still": 23.0,
+   "pan": 8.1,
+   "roll": 2.7,
+   "pull_out": 2.7
+  },
+  "zoom_per_shot_median": 1.065,
+  "push_in_strength_median": 1.09,
+  "inner_motion_median": 0.0016,
+  "transitions_pct": {
+   "hard": 98.7,
+   "crossfade": 1.3
+  },
+  "picture": {
+   "bright": 0.435,
+   "contrast": 0.228,
+   "sat": 0.471,
+   "warm": 0.083
+  },
+  "voice": {
+   "words": 340,
+   "wps_overall": 2.72,
+   "wps_while_talking": 2.72,
+   "pause_mean": 0.0,
+   "pauses_over_0_4s": 0,
+   "first_word_at": 0.0,
+   "sentence_words_mean": 6.7,
+   "sentence_words_median": 5.0,
+   "sentences_1_to_4_words_pct": 41.2,
+   "sentences": 51
+  },
+  "sound": {
+   "lufs": -14.5,
+   "lra": 7.0,
+   "rms_p90_db": -13.9
+  }
+ }
+}

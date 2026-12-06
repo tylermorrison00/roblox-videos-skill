@@ -19,7 +19,7 @@ import narrate as N  # noqa: E402
 
 clip, script = sys.argv[1], sys.argv[2]
 target = float(sys.argv[3]) if len(sys.argv) > 3 else 89.0
-maxp = float(sys.argv[4]) if len(sys.argv) > 4 else 0.22
+maxp = float(sys.argv[4]) if len(sys.argv) > 4 else 0.30   # a short breath between sentences (was 0.22: rushed)
 A = os.path.join(clip, "audio")
 raw = [os.path.join(A, f) for f in os.listdir(A) if f.startswith("vo_raw")][0]
 SR = N.SR
@@ -43,7 +43,14 @@ def write(path, a, sr):
 a = read(raw, SR)
 a = N.tidy(a, SR, maxp)
 d0 = len(a) / SR
-speed = min(1.25, max(1.0, d0 / target))
+# NEVER speed the voice up (user rule 2026-12-06: our rejected video at x1.15 was too fast to follow). Viral narrators
+# speak about 3.0-3.9 words per second (median 3.5, measured on 17 hits). If the voice is longer than the target,
+# the script has too many words: cut words, don't squeeze the voice.
+speed = 1.0
+n_words = len(open(script, encoding="utf8").read().split())
+if d0 > target * 1.03:
+    print("WARNING: voice is %.1fs, target %.0fs. Cut about %d words from the script (do not speed it up)."
+          % (d0, target, int(n_words * (1 - target / d0))))
 tight = os.path.join(A, "_tight.wav")
 write(tight, a, SR)
 out48 = os.path.join(A, "vo.wav")

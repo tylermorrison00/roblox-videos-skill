@@ -103,6 +103,12 @@ sag slow (6–7 fr).
 
 ## 4. Camera
 
+> **Overruled for story videos (2026-12-06):** the numbers below came from comedy "slap" videos. On the 17 viral
+> STORY videos the camera pushes in on only ~60 % of shots by 6-12 % in total, ~20 % are still and ~15 % pull out.
+> Pushing every shot (+25-30 % plus drift) made the "slow zoom on every shot" the user rejected. Story videos use
+> `CAM_MIX` in bounce/tools/plan_story.py and my-notes/viral/CRAFT_BIBLE.md section 4. Big moves below are for
+> shock moments only.
+
 The camera does **not** bounce on normal moves; the characters do. It never stops.
 - Every shot starts already moving at full speed and **eases out exponentially**: velocity × 0.85 per frame
   (0.80–0.89), i.e. `cam = lerp(cam, target, 0.15)` per 30 fps frame. Total move 15–90 % zoom or a dolly.

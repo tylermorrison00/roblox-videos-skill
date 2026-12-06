@@ -148,6 +148,7 @@ def cmd_check(a):
     import setinfo
     st = _story(d)
     bad = 0
+    all_shots = []
     sys.path.insert(0, os.path.join(B, "tools"))
     pp = os.path.join(d, "plan.json")
     if os.path.exists(pp):                  # the picture shows what the line says (user rule 2026-11-19)
@@ -176,6 +177,9 @@ def cmd_check(a):
         for c0, c1 in zip(cuts, cuts[1:]):
             if c1 - c0 > 3.05:
                 msgs.append("shot %.1f-%.1fs is %.1fs long (max 3 s)" % (c0, c1, c1 - c0))
+            all_shots.append(c1 - c0)
+        if t1 - t0 < 0.8:                   # PACE (user rule 2026-12-06): no flash-cuts the viewer can't read
+            msgs.append("PACE: this line is only %.2fs on screen (min 0.8 s): merge it with the next line" % (t1 - t0))
         if i == 0:
             ok, what = _hook_action(S)
             if not ok:
@@ -185,6 +189,26 @@ def cmd_check(a):
         for m in msgs:
             print("    - " + m)
         bad += len(msgs)
+    # PACE (measured on 17 viral hits, my-notes/viral/MEASURE_SUMMARY.json): narrator 3.0-3.9 words/s
+    # (median 3.5), shot median 1.3-1.7 s with ~25 % of shots under 1 s. Our rejected video was 4.4 words/s,
+    # median shot 0.88 s, 61 % under 1 s: "too fast, nobody can follow".
+    tp = os.path.join(d, "timings.json")
+    if os.path.exists(tp):
+        tm = json.load(open(tp, encoding="utf8"))
+        wps = len(tm["words"]) / max(tm.get("duration") or tm["times"][-1][1], 1)
+        print("pace: voice %.2f words/s (viral 3.0-3.9)" % wps)
+        if wps > 3.9:
+            bad += 1
+            print("PACE: the voice is too fast (%.2f words/s). Cut words from the script and remake the voice "
+                  "(never speed the voice up)." % wps)
+    if all_shots:
+        srt = sorted(all_shots)
+        med, under = srt[len(srt) // 2], sum(1 for x in srt if x < 1.0) / len(srt)
+        print("pace: %d shots, median %.2fs, %.0f%% under 1 s (viral: median 1.3-1.7 s, ~25%% under 1 s)"
+              % (len(srt), med, 100 * under))
+        if med < 1.2 or under > 0.40:
+            bad += 1
+            print("PACE: cuts are too fast. Use fewer, longer lines (5-9 words each) and fewer shots per line.")
     print("\n%d problem(s)" % bad)
 
 

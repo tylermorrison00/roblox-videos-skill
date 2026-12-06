@@ -49,7 +49,12 @@ python new_character.py ...                          make a character (see CHARA
 
 ## Rules for every video (the house style)
 
-Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The main ones:
+Full rules: **my-notes/viral/CRAFT_BIBLE.md** (how the viral videos are made, measured: pace, voice, shot sizes,
+camera moves, angles, world, light, acting, text, sound; every line is a MUST) and **bounce/STORY_PIPELINE.md**.
+Read both before staging a video. The main ones:
+
+- **Pace:** 200-230 words for 61-65 s (3.2-3.7 words/s), voice never sped up; shot median 1.3-1.7 s; no slow zoom
+  on every shot; ~50 % close-ups; nothing cut by the frame edge; a town has hundreds of houses.
 
 - **Hook:** the rule is visible and something big moves in the first second.
 - **Places:** every line plays in the place it names; backgrounds have extras (`life`); no shot over 3 s.
@@ -72,5 +77,6 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 | `bounce/tools/plan_story.py` | plan.json format (docstring) -> animated segments |
 | `bounce/render/`, `bounce/render/setlib/` | sets (built-in and saved) |
 | `my-notes/viral/VIRAL_BANK.md` | the study of 17 viral videos: read before any idea (never re-extract) |
+| `my-notes/viral/CRAFT_BIBLE.md` | how those videos are made, measured (`measure.py`): read before staging |
 | `examples/demo/` | the smallest complete example (script.txt + plan.json) |
 | `assets/` | characters, set models, sounds, textures, fonts |

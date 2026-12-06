@@ -57,8 +57,30 @@ import use as U  # noqa: E402
 
 F = anim.F30
 FPS = 24
-AUTO = [("medium", "chest", 20), ("wide", "chest", -35), ("close", "chest", 10), ("medium", "high", 55),
-        ("medium", "ground", -50), ("wide", "high", 120), ("close", "chest", -25)]
+# Shot sizes, measured on the 17 viral examples (my-notes/viral/MEASURE_SUMMARY.json + shots_NN.jpg, 2026-12-06):
+# about half the shots are close-ups of faces/hands, a third medium, the rest wide/aerial.
+AUTO = [("close", "chest", 15), ("medium", "chest", -30), ("close", "chest", -15), ("wide", "high", 40),
+        ("medium", "ground", -50), ("close", "chest", 25), ("medium", "high", 55), ("xclose", "chest", 0)]
+
+# Camera move inside a shot (measured, 2026-12-06): viral shots push in on ~60 % of shots by only 6-12 % in total,
+# ~20 % stay still, ~15 % pull out. Our old default pushed EVERY shot by 25 % + 0.35 %/frame drift (the "slow zoom
+# on every shot" the user hated). (move, amount, drift %/frame), cycled shot by shot so moves vary like a film.
+CAM_MIX = [("push", 0.06, 0.08), ("hold", 0.0, 0.0), ("push", 0.05, 0.10), ("pull", 0.06, 0.08),
+           ("push", 0.08, 0.06), ("push", 0.04, 0.08), ("hold", 0.0, 0.0), ("pull", 0.05, 0.10),
+           ("push", 0.06, 0.08), ("push", 0.10, 0.05)]
+_cam_k = [0]
+
+
+def cam_move(sh=None):
+    """(move, amount, drift) for the next shot: the plan's own choice wins, otherwise the measured mix."""
+    sh = sh or {}
+    mv, am, dr = CAM_MIX[_cam_k[0] % len(CAM_MIX)]
+    _cam_k[0] += 1
+    if "move" in sh:
+        mv = sh["move"]
+        am = sh.get("amount", dict(push=0.08, pull=0.06, hold=0.0, orbit=0.0).get(mv, 0.0))
+        dr = sh.get("drift", 0.08 if mv in ("push", "pull") else None)
+    return mv, sh.get("amount", am), sh.get("drift", dr)
 
 
 def _words(text):
@@ -849,8 +871,10 @@ def build_beat(plan, i):
         S.effect(at(tt), "sfx", name=name, gain=g)
     # shots
     group = list(actors.values())
+    _cam_k[0] = i * 3                                # each beat is drawn on its own: vary the move mix by beat
     if b.get("shots"):
         for sh in b["shots"]:
+            mv, am, dr = cam_move(sh)
             on = sh.get("on")
             if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
                 px = S.actor("_spot%d" % len(S.actors), avatar="red", x=on["x"], y=on["y"], yaw=on.get("yaw", 0))
@@ -879,7 +903,7 @@ def build_beat(plan, i):
             base_az = sh.get("az", 0)
             for daz in (0, 45, -45, 90, -90, 135, -135):      # auto-rotate until no cast member blocks the lens
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
-                           az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
+                           az=base_az + daz, move=mv, amount=am, drift=dr,
                            follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
                            world_az=sh.get("world_az", False))
                 if not others or not _blocked(S, t, others):
@@ -888,7 +912,7 @@ def build_beat(plan, i):
                 c = None
             if c is None:
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
-                           az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
+                           az=base_az, move=mv, amount=am, drift=dr,
                            follow=sh.get("follow", False), world_az=sh.get("world_az", False))
             if "kick" in sh:
                 C.kick(c, at(sh["kick"]))
@@ -936,12 +960,14 @@ def _auto_shots(S, i, group, falls, walkers, reactions, dur):
     for k, c in enumerate(cuts):
         nxt = cuts[k + 1] if k + 1 < len(cuts) else dur
         filled.append(c)
-        while nxt - filled[-1] > 2.2:
-            filled.append(filled[-1] + min(2.0, (nxt - filled[-1]) / 2))
+        while nxt - filled[-1] > 2.6:                # viral shots: median 1.4 s, 90 % under ~2.5-3 s
+            filled.append(filled[-1] + min(2.2, (nxt - filled[-1]) / 2))
     out = []
-    for c in filled:
-        if not out or c - out[-1] > 0.45:
+    for c in filled:                                 # never a shot under 0.8 s (ours were 61 % under 1 s, viral 25 %)
+        if not out or c - out[-1] > 0.8:
             out.append(c)
+    if len(out) > 1 and dur - out[-1] < 0.8:         # nor a tiny last shot
+        out.pop()
     for k, c in enumerate(out):
         fall = next(((t, a) for t, a in falls if c <= t < c + 1.0), None)
         walker = next((a for t, a in walkers if t <= c + 0.3), None)
@@ -955,8 +981,11 @@ def _auto_shots(S, i, group, falls, walkers, reactions, dur):
         if subj is None:
             continue
         hook = i == 0 and k == 0
+        mv, am, dr = cam_move()
+        if hook:                                     # the hook may move hard: something big in the first second
+            mv, am, dr = "push", 0.30, 0.15
         sh = C.shot(S, c, subj, size="medium" if hook else size, height=height, az=az,
-                    move="push", amount=0.45 if hook else 0.25, follow=bool(walker))
+                    move=mv, amount=am, drift=dr, follow=bool(walker))
         r = next((t for t, a in reactions if c <= t < c + 1.0), None)
         if r is not None:
             C.punch(sh, r, 0.13)

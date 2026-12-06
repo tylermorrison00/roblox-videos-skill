@@ -419,6 +419,8 @@ flat side-on group wides.
   Measured example: 8.7, 7.7, 6.9, 6.2 %/fr zoom on consecutive frames.
 - The move is mostly lens zoom (85 % FOV, 15 % dolly).
 - Default amounts: push +30 %, pull −15 %, orbit 20° of azimuth. Total shot moves range 15–90 %.
+  **Story videos (2026-12-06): don't use these defaults.** Viral story shots move only 6-12 % and ~20 % are still;
+  plan_story.py uses the measured `CAM_MIX` (see my-notes/viral/CRAFT_BIBLE.md section 4).
 - Then **constant drift**: push 0.35 %/fr, pull 0.30 %/fr, orbit 0.22 %/fr outward plus 0.45°/fr of azimuth;
   optional roll creep 0.13–0.25°/fr. Velocity = the larger of the ease-out and the drift (not the sum).
 
