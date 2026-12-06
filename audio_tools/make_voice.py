@@ -23,8 +23,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import settings  # noqa: E402
 
-DEFAULT_VOICE = {"edge": "en-US-AndrewNeural", "kokoro": "am_puck", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ"}
+DEFAULT_VOICE = {"chatterbox": "assets/voice/ref_neyro_studio.wav", "edge": "en-US-AndrewNeural", "kokoro": "am_puck", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ"}
 SOME_VOICES = {
+    "chatterbox": ["assets/voice/ref_neyro_studio.wav (Neyro cloned narrator, default)"],
     "edge": ["en-US-AndrewNeural (young man, default)", "en-US-BrianNeural (relaxed man)",
              "en-US-ChristopherNeural (deep man)", "en-US-EricNeural (bright man)", "en-US-AvaNeural (young woman)",
              "en-US-JennyNeural (friendly woman)", "en-US-AnaNeural (kid girl)", "en-GB-RyanNeural (British man)",
@@ -96,7 +97,101 @@ def elevenlabs(text, voice, speed, out_dir):
     return path
 
 
-PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs)
+def _win_ca_bundle():
+    import ssl
+    import tempfile
+    import certifi
+    pem = open(certifi.where(), "rb").read()
+    extra = "".join(
+        ssl.DER_cert_to_PEM_cert(c)
+        for c, _, _ in ssl.enum_certificates("ROOT") + ssl.enum_certificates("CA")
+    )
+    ca_path = os.path.join(tempfile.gettempdir(), "win_ca.pem")
+    with open(ca_path, "wb") as f:
+        f.write(pem + b"\n" + extra.encode("ascii"))
+    os.environ["SSL_CERT_FILE"] = ca_path
+    os.environ["REQUESTS_CA_BUNDLE"] = ca_path
+
+
+def chatterbox(text, voice, speed, out_dir):
+    import re
+    import shutil
+    import subprocess
+    if os.name == "nt":
+        _win_ca_bundle()
+    try:
+        from gradio_client import Client, handle_file
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "gradio_client"], check=True)
+        from gradio_client import Client, handle_file
+    ref = voice if os.path.isabs(voice) else os.path.join(ROOT, voice)
+    if not os.path.exists(ref):
+        raise RuntimeError("Chatterbox reference audio not found: %s" % ref)
+    # Split long scripts into <=2-sentence chunks so Chatterbox stays consistent
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
+    chunks = [" ".join(sents[i:i + 2]) for i in range(0, len(sents), 2)] or [text]
+    primary = None
+    backup = None
+    parts = []
+    tempo = 1.14 * float(speed)
+    for idx, chunk in enumerate(chunks):
+        raw_p = os.path.join(out_dir, f"_cb_raw_{idx}.wav")
+        clean_p = os.path.join(out_dir, f"_cb_clean_{idx}.wav")
+        try:
+            if primary is None:
+                primary = Client("https://resembleai-chatterbox.hf.space")
+            res = primary.predict(
+                text_input=chunk,
+                audio_prompt_path_input=handle_file(ref),
+                exaggeration_input=0.68,
+                temperature_input=0.70,
+                seed_num_input=42,
+                cfgw_input=0.5,
+                vad_trim_input=True,
+                api_name="/generate_tts_audio",
+            )
+        except Exception:
+            if backup is None:
+                backup = Client("https://olavaud-chatterbox-unlimited.hf.space")
+            res = backup.predict(
+                text=chunk,
+                audio_prompt=handle_file(ref),
+                exaggeration=0.68,
+                temperature=0.70,
+                seed_num=42,
+                cfg_weight=0.5,
+                api_name="/generate",
+            )
+        shutil.copyfile(res, raw_p)
+        subprocess.run(
+            [
+                "ffmpeg", "-v", "error", "-y", "-i", raw_p,
+                "-af", f"silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,areverse,atempo={tempo:.4f}",
+                "-ar", "24000", "-ac", "1", clean_p,
+            ],
+            check=True,
+        )
+        parts.append(clean_p)
+    path = os.path.join(out_dir, "vo_raw.wav")
+    if len(parts) == 1:
+        shutil.move(parts[0], path)
+    else:
+        gap_p = os.path.join(out_dir, "_cb_gap.wav")
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.14", gap_p],
+            check=True,
+        )
+        lst_p = os.path.join(out_dir, "_cb_concat.txt")
+        with open(lst_p, "w", encoding="utf-8") as f:
+            for i, p in enumerate(parts):
+                f.write("file '%s'\n" % p.replace("'", "'\\''"))
+                if i < len(parts) - 1:
+                    f.write("file '%s'\n" % gap_p.replace("'", "'\\''"))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst_p, "-c", "copy", path], check=True)
+    return path
+
+
+PROVIDERS = dict(chatterbox=chatterbox, edge=edge, kokoro=kokoro, elevenlabs=elevenlabs)
 
 
 def make(clip, provider=None, voice=None, speed=None):

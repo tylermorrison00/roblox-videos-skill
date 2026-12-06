@@ -14,7 +14,8 @@ SETTINGS = os.path.join(ROOT, "settings.json")
 KEYS = os.path.join(ROOT, "keys.env")
 
 DEFAULTS = {
-    "voice": {"provider": "edge", "speed": 1.0,
+    "voice": {"provider": "chatterbox", "speed": 1.0,
+              "chatterbox_voice": "assets/voice/ref_neyro_studio.wav",
               "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
     "blender": "",
     "render_jobs": 3,

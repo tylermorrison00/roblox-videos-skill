@@ -25,3 +25,5 @@ With no words after `/roblox-video`, start a new video: pitch 3 ideas (town-stor
 A video always uses the others along the way: the script from `town-story-scripts`, brand-new main characters
 from `new-character`, and `setup` if anything is missing. Those guides are hidden from the / menu on purpose, so
 `/roblox-video` is the only shortcut people see.
+
+**Default voiceover & music:** Use `chatterbox` (`assets/voice/ref_neyro_studio.wav`, `seed=42`, `exaggeration=0.68`, `temperature=0.70`, `atempo=1.14`) via `audio_tools/make_voice.py` and `assets/voice/bgm_neyro.wav` via `audio_tools/mix.py`.
