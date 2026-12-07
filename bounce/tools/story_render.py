@@ -31,7 +31,7 @@ ap.add_argument("--quality", default=None)
 ap.add_argument("--segs", default=None)
 ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
-ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
+ap.add_argument("--jobs", type=int, default=1, help="segments rendered at the same time")
 ap.add_argument("--out-res", default=None, help="upscale the finished video to this size (e.g. 1080x1920)")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
 ap.add_argument("--music-db", default="21", help="music bed level under the voice, dB")
@@ -48,8 +48,24 @@ segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in a
 if not args.only_post:
     from concurrent.futures import ThreadPoolExecutor
 
+    def seg_done(i):
+        """resume: a segment whose frames are all there (and newer than the plan) is not drawn again."""
+        out = os.path.join(clip, "segs", str(i))
+        bake = os.path.join(out, "bake.json")
+        if not os.path.exists(bake):
+            return False
+        newest = max(os.path.getmtime(os.path.join(clip, f)) for f in ("plan.json", "story.py", "timings.json")
+                     if os.path.exists(os.path.join(clip, f)))
+        if os.path.getmtime(bake) < newest:
+            return False
+        f0, f1 = story.frames_of(story.SEGMENTS[i][1], story.SEGMENTS[i][2])
+        return len(glob.glob(os.path.join(out, "frames", "*.png"))) == f1 - f0
+
     def render_seg(i):
         out = os.path.join(clip, "segs", str(i))
+        if seg_done(i):
+            print("segment %d %s already done" % (i, story.SEGMENTS[i][0]), flush=True)
+            return True
         cmd = [sys.executable, os.path.join(B, "run.py"), os.path.join(clip, "story.py"), "--fps", str(FPS),
                "--res", args.res, "--samples", str(args.samples), "--sheet-only", "--out", out]
         if args.quality:
@@ -79,7 +95,8 @@ for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
     f0, f1 = story.frames_of(t0, t1)
     src = sorted(glob.glob(os.path.join(clip, "segs", str(i), "frames", "*.png")))
     if len(src) != f1 - f0:
-        print("segment %d has %d frames, expected %d" % (i, len(src), f1 - f0))
+        sys.exit("segment %d has %d frames, expected %d: run the same command again (finished segments are kept)"
+                 % (i, len(src), f1 - f0))
     for k, s in enumerate(src[: f1 - f0]):
         pairs.append((s, os.path.join(fdir, "%04d.png" % (f0 + k + 1))))
     bake = json.load(open(os.path.join(clip, "segs", str(i), "bake.json")))

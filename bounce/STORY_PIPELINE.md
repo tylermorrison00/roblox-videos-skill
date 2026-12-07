@@ -1,4 +1,4 @@
-# Story pipeline: script to finished "In this world" Short (bounce engine)
+﻿# Story pipeline: script to finished "In this world" Short (bounce engine)
 
 This is the template every new video follows. The smallest complete example is `examples/demo/` (script.txt +
 plan.json); `python make_video.py demo` renders it. The steps are:
@@ -370,8 +370,8 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
 ## 4. Render
 
 ```
-python bounce/tools/story_render.py bounce/clips/<name> --res 540x960 --samples 8 --jobs 4         # preview
-python bounce/tools/story_render.py bounce/clips/<name> --res 1080x1920 --samples 32 --quality final --jobs 3
+python bounce/tools/story_render.py bounce/clips/<name> --res 540x960 --samples 8 --jobs 1   # THE video (only size, one at a time)
+# (1080x1920 and parallel --jobs 2+ are removed: user rule 2026-12-07)
 python bounce/tools/story_render.py bounce/clips/<name> --only-post        # re-grade / re-caption / re-mix only
 ```
 
@@ -413,7 +413,7 @@ inside a wall or counter). Then:
 
 - Look at the contact sheets (`sheet_*.jpg`). Check that every shot shows the place the line names, that extras
   never block the hero, that no camera sits inside a wall or prop, and that the bus and other moving props read.
-- Check `sfx.json` and `amb.json` exist. Run `ffprobe` on `out.mp4` and confirm 1080x1920, 24 fps, the right
+- Check `sfx.json` and `amb.json` exist. Run `ffprobe` on `out.mp4` and confirm 540x960, 24 fps, the right
   duration and an audio stream.
 - You cannot hear the audio: say so, and list what was placed.
 

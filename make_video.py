@@ -9,9 +9,8 @@
     python make_video.py check <name>                           every beat: picture matches the line, collisions
                                                                 (incl. extras/creatures), hook motion, cut rate,
                                                                 camera (back of head, blocked, tiny, edge, inside)
-    python make_video.py preview <name>                         540x960 render + contact sheets (fast)
-    python make_video.py final <name> [--hq]                    final -> bounce/clips/<name>/out.mp4 (drawn at
-                                                                720x1280, upscaled to 1080x1920; --hq = full size, 2x slower)
+    python make_video.py preview <name>                         THE video: 540x960, one Blender at a time, + contact
+                                                                sheets -> bounce/clips/<name>/out.mp4 ("final" = same)
     python make_video.py cast                                   list the characters you can use
     python make_video.py demo [--final]                         make the built-in test video (checks everything works)
     python make_video.py post <name>                            redo grade / captions / sound mix only
@@ -232,15 +231,13 @@ def cmd_demo(a):
     print("2/3 checking the staging...")
     cmd_check(a)
     print("3/3 drawing the video (about 1-5 minutes)...")
-    if a.final:
-        _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
-    else:
-        _render(a, ["--res", "540x960", "--samples", "8", "--jobs", "4"])
+    _render(a, PREVIEW)
     print()
     print("YOUR TEST VIDEO IS READY: " + os.path.join(d, "out.mp4"))
 
 
-FAST_FINAL = ["--res", "720x1280", "--samples", "12", "--quality", "final", "--out-res", "1080x1920"]
+# FIXED (user decision 2026-12-07): every video is 540x960, ONE Blender at a time. No 1080 anywhere.
+PREVIEW = ["--res", "540x960", "--samples", "8", "--jobs", "1"]
 
 
 def cmd_cast():
@@ -266,15 +263,15 @@ def main():
     ap.add_argument("--target", type=float, default=89.0)
     ap.add_argument("--jobs", default=None)
     ap.add_argument("--redo", action="store_true", help="voice: make a new voice even if one exists")
-    ap.add_argument("--final", action="store_true", help="demo: full quality 1080x1920")
-    ap.add_argument("--hq", action="store_true", help="final: old full quality (1080x1920, 24 samples, ~2x slower)")
+    ap.add_argument("--final", action="store_true", help="(old, ignored)")
+    ap.add_argument("--hq", action="store_true", help="(old, ignored)")
     a = ap.parse_args()
     if a.cmd == "cast":
         return cmd_cast()
     if a.jobs is None:
         sys.path.insert(0, ROOT)
         import settings
-        a.jobs = str(settings.load().get("render_jobs", 3))
+        a.jobs = str(settings.load().get("render_jobs", 1))
     if a.cmd == "demo":
         return cmd_demo(a)
     if not a.name:
@@ -285,24 +282,13 @@ def main():
         cmd_voice(a)
     elif a.cmd == "check":
         cmd_check(a)
-    elif a.cmd == "preview":
-        _render(a, ["--res", "540x960", "--samples", "8", "--jobs", "4"])
+    elif a.cmd in ("preview", "final"):   # "final" is the same thing now (540x960, one at a time)
+        _render(a, PREVIEW)
         subprocess.run([sys.executable, os.path.join(B, "tools", "frame_qc.py"), clip_dir(a.name)])
-    elif a.cmd == "final":
-        if a.hq:   # old full quality: about twice as slow
-            _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
-        else:      # default (user decision 2026-12-05): draw at 720x1280, fewer samples, upscale to 1080x1920
-            _render(a, FAST_FINAL + ["--jobs", a.jobs])
     elif a.cmd == "dub":
         cmd_dub(a)
     elif a.cmd == "post":
-        f1 = os.path.join(clip_dir(a.name), "frames", "0001.png")
-        up = []
-        if os.path.exists(f1):
-            from PIL import Image
-            if Image.open(f1).size[0] == 720:
-                up = ["--out-res", "1080x1920"]
-        _render(a, ["--only-post"] + up)
+        _render(a, ["--only-post"])
 
 
 if __name__ == "__main__":

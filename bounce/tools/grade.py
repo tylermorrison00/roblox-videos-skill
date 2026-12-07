@@ -12,6 +12,8 @@ reads instantly on a phone, never flat or washed. Order of operations, in displa
 import argparse
 import glob
 import os
+import shutil
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import cv2
@@ -61,14 +63,24 @@ def grade(rgb, p):
 
 def _one(job):
     src, dst, preset = job
-    im = cv2.imread(src, cv2.IMREAD_COLOR)[..., ::-1].astype(np.float32) / 255
+    raw = None
+    for _ in range(3):                      # a busy/slow disk can make one read fail: try again
+        raw = cv2.imread(src, cv2.IMREAD_COLOR)
+        if raw is not None:
+            break
+        time.sleep(0.5)
+    if raw is None:                         # still unreadable: keep the frame ungraded instead of crashing
+        shutil.copyfile(src, dst)
+        print("grade: could not read %s, kept it ungraded" % src, flush=True)
+        return
+    im = raw[..., ::-1].astype(np.float32) / 255
     out = grade(im, PRESETS[preset])
     cv2.imwrite(dst, (out[..., ::-1] * 255 + 0.5).astype(np.uint8))
 
 
 def grade_files(pairs, preset="vivid", jobs=None):
-    # threads, not processes: numpy/cv2 release the GIL, and this is safe to call from any script on Windows
-    with ThreadPoolExecutor(jobs or max(1, (os.cpu_count() or 2) - 1)) as ex:
+    # one at a time by default (user rule 2026-12-07: slow laptops crashed with many frames read in parallel)
+    with ThreadPoolExecutor(jobs or 1) as ex:
         list(ex.map(_one, [(s, d, preset) for s, d in pairs]))
 
 

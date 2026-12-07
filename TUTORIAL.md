@@ -1,4 +1,4 @@
-# Tutorial: from nothing to your first video
+﻿# Tutorial: from nothing to your first video
 
 Follow these steps in order. Each one says **what to do** and **what you'll see**. The whole thing takes about
 20-30 minutes, and most of that is waiting.
@@ -117,7 +117,7 @@ Keep clicking **Allow** when it asks.
 
 **Step 13. Get your video**
 Claude tells you where it is: `bounce` > `clips` > `<your video's name>` > **`out.mp4`**.
-It's 1080x1920 (vertical), ready to upload to YouTube Shorts, TikTok or Reels.
+It's 540x960 (vertical), ready to upload to YouTube Shorts, TikTok or Reels.
 
 > Claude can see the pictures but can't hear the sound, so **listen to it yourself**. If something sounds off,
 > just tell Claude.

@@ -1,4 +1,4 @@
-# Town Story Engine
+﻿# Town Story Engine
 
 Make **"In this town..."** story videos: the vertical Roblox-style Shorts where a weird rule runs a whole town.
 Blocky characters in real Roblox clothing, bouncy animation, a narrator, one-word captions, fast cuts. You
@@ -44,7 +44,7 @@ Type **`/roblox-video`** (the one shortcut for everything), or just talk to Clau
 - *"Here's my script: ..."* (it uses your words exactly)
 - *"Make a new character: a gym coach with a beard."*
 
-Your finished video appears at `bounce/clips/<name>/out.mp4` (1080x1920, ready for Shorts / TikTok / Reels).
+Your finished video appears at `bounce/clips/<name>/out.mp4` (540x960, ready for Shorts / TikTok / Reels).
 
 ---
 
@@ -53,7 +53,7 @@ Your finished video appears at `bounce/clips/<name>/out.mp4` (1080x1920, ready f
 | part | free option (default) | other options |
 |---|---|---|
 | the brain (script, staging) | (needs Claude Pro) | Claude API key also works in Claude Code |
-| voice | **Microsoft voices** via edge-tts: free, no account | **Kokoro**: free, offline, runs on your PC · **ElevenLabs**: best quality, free plan ~10 min/month, then paid |
+| voice | **Microsoft voices** via edge-tts: free, no account | **Kokoro**: free, offline, runs on your PC Â· **ElevenLabs**: best quality, free plan ~10 min/month, then paid |
 | music | a soft background bed is made for you | drop any instrumental in `audio/music.mp3` (free: YouTube Audio Library, pixabay.com/music) |
 | drawing the video | **Blender** (free) | |
 | characters | 33 included; mix and match into new ones | any Roblox item with a free Roblox API key ([CHARACTERS.md](CHARACTERS.md)) |

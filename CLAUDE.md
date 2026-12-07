@@ -40,10 +40,10 @@ python make_video.py cast                            who can be in a video (pict
 python make_video.py new <name> --text "script..."   start a video
 python make_video.py voice <name> --target <sec>     narration (free voice by default) + word timings
 python make_video.py check <name>                    finds staging problems: fix every one
-python make_video.py preview <name>                  THE video to post (540x960, ~2.5 h for 1 min) + contact sheets.
-                                                     Run it ONCE per video; ask before any re-run.
-python make_video.py final <name>                    only if the user asks: 1080x1920 redraw (~4-5 h more;
-                                                     --hq = full quality) -> bounce/clips/<name>/out.mp4
+python make_video.py preview <name>                  THE video to post: 540x960, ONE Blender at a time (~2.5 h for
+                                                     1 min) -> bounce/clips/<name>/out.mp4. Run it ONCE; ask before a
+                                                     re-run. If it stops, run it again: done parts are kept.
+                                                     No 1080 / no final / no parallel renders (user rule 2026-12-07).
 python new_character.py ...                          make a character (see CHARACTERS.md)
 ```
 

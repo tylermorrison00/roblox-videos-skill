@@ -95,7 +95,7 @@ Run `python make_video.py demo` (run it in the background if your tool allows lo
   Common ones:
   - "Blender was not found": Step 2.
   - "No voice could be made": no internet. Try `"provider": "kokoro"` or check their connection.
-  - Render takes forever / computer freezes: set `"render_jobs": 1` in settings.json.
+  - Render takes forever / computer freezes: `"render_jobs"` must be 1 in settings.json (always one Blender at a time).
 
 ## Step 5: what's next
 

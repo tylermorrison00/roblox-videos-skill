@@ -111,6 +111,9 @@ python make_video.py voice <name> --target <seconds>
 ```
 
 Uses the voice in settings.json (free Microsoft voice by default; falls back to free Kokoro if that fails).
+**Only these built-in voices (user rule 2026-12-07).** Never use an online demo voice site (e.g. Chatterbox on
+HuggingFace): it is slow, times out, and joining its pieces made glitches and a slow voice (2.85 words/s).
+Make the whole narration in one go, never in joined pieces.
 `--target` is the length they wanted. If the user recorded their own voice, put it at
 `bounce/clips/<name>/audio/vo_raw.mp3` first; it always wins. `--redo` makes a fresh voice after a script change.
 
@@ -133,9 +136,14 @@ the camera, move them apart, give a shot a different `az` or size. Never fix CLI
 
 ## 6. Preview = the finished video (ONE preview only)
 
-**Fixed method (user decision 2026-12-05):** the preview (540x960) IS the video to post. Make it **exactly once**.
-Never run `preview` a second time, and never run `final`, unless the user asks for it in words.
-On a normal laptop one preview of a 1 minute video takes about 2.5 hours, and a final about 4-5 hours more.
+**Fixed method (user decisions 2026-12-05 and 2026-12-07):** the preview (540x960) IS the video to post. Make it
+**exactly once**. Never run `preview` a second time unless the user asks for it in words.
+- **540x960 only. 1080x1920 / 720x1280 / upscaling are removed: never render or upscale to them.** (`final` now
+  just does the same 540x960 render.)
+- **Only ONE Blender at a time** (`--jobs 1`, `render_jobs: 1`). Never 2, 3 or 4 in parallel: on a laptop with
+  built-in graphics (e.g. Intel HD 620) parallel renders crash Blender.
+- Colour grading also runs one at a time (`--jobs 1`); if it still fails, finish with `--grade none` and say so.
+- On a normal laptop one 1 minute video takes about 2.5 hours.
 
 So get everything right BEFORE the one preview: fix every `check` problem, and think through each shot (place,
 faces toward the camera, nobody tiny, the camera not inside a wall or a thick object like a pillar or stream).
@@ -147,7 +155,9 @@ Don't tell the user when to render (night etc.): that's their choice.
 python make_video.py preview <name>
 ```
 
-Run it in the background if you can. If the computer struggles, set `"render_jobs": 1` in settings.json.
+Run it in the background, and in a way that keeps running if the chat or tool times out (it is long). If it stops
+halfway, run the same command again: it continues. Before joining, make sure every segment has all its frames
+(no segment folder half empty); re-render only the missing segments, never the whole video.
 
 Then **look at the contact sheets yourself**: `bounce/clips/<name>/sheet_01.jpg`, `sheet_02.jpg`, ... (one row = a
 few seconds). If you see a bad shot, tell the user what and where (the time), and ASK before rendering again.
@@ -164,14 +174,9 @@ at its `shots_01.jpg` next to a viral one (e.g. `my-notes/viral/ZN89p9YWB/shots_
 find: write it as a rule in CRAFT_BIBLE.md (and fix the code if the code caused it), so the next video doesn't
 repeat it. Tell the user in one line what you found.
 
-## 7. Final (only if the user asks)
+## 7. No final step
 
-`final` redraws the whole video in 1080x1920 (sharper, same story/shots/sound), about 4-5 more hours. Only run it
-when the user asks for higher quality. `--hq` = even higher quality, about 2x slower again.
-
-```
-python make_video.py final <name>
-```
+There is no separate final or 1080 version any more (user decision 2026-12-07). The one 540x960 render is it.
 
 ## 8. Done!
 
